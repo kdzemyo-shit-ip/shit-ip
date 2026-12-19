@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# & Windows Forms Tam Eğitim Akademisi — Sıfırdan Sınava</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #0f172a;
+    --panel-2: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b82f6;
+    --indigo: #6366f1;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #a855f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15.5px;
+  }
+  .logo-tag {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #fff;
+  }
+  .hud-pills {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .pill b { color: #fbbf24; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: #fff;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.15s;
+  }
+  .btn:hover { filter: brightness(1.16); transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); border: none; }
+  .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); border: none; }
+  .btn-amber { background: #d97706; border: none; }
+  .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+
+  /* LAYOUT */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: #0f172a;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .side-head {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .nav-scroll {
+    overflow-y: auto;
+    padding: 8px;
+    flex: 1;
+  }
+  .nav-group {
+    font-size: 11px;
+    font-weight: 800;
+    color: #60a5fa;
+    padding: 10px 8px 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .nav-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .nav-btn:hover { background: var(--panel-2); }
+  .nav-btn.active {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: #3b82f6;
+    font-weight: 700;
+  }
+  .nav-badge {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .nav-btn.done .nav-badge {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+  }
+
+  /* MAIN STAGE */
+  .main-stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .stage-tabs {
+    background: #111827;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .tab-group {
+    display: flex;
+    gap: 8px;
+  }
+  .tab-btn {
+    background: var(--panel-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #3b82f6;
+  }
+
+  /* LEARN VIEW (DETAILED PDF LESSON) */
+  .learn-view {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 28px 40px;
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+    line-height: 1.62;
+  }
+  .learn-view h1 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    color: #fff;
+  }
+  .learn-view h2 {
+    margin: 22px 0 10px 0;
+    font-size: 16.5px;
+    color: #93c5fd;
+    border-left: 4px solid #3b82f6;
+    padding-left: 10px;
+  }
+  .learn-view h3 {
+    margin: 16px 0 6px 0;
+    font-size: 14.5px;
+    color: #e2e8f0;
+  }
+  .learn-view p, .learn-view li {
+    font-size: 14px;
+    color: #cbd5e1;
+  }
+  .learn-view code {
+    background: #020617;
+    color: #fcd34d;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12.8px;
+    border: 1px solid #334155;
+  }
+  .code-sample {
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    overflow-x: auto;
+    margin: 10px 0 14px;
+    white-space: pre;
+  }
+  .callout {
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 12px 0 16px;
+    border-left: 5px solid;
+    font-size: 13.5px;
+  }
+  .callout-tip { background: rgba(22, 163, 74, 0.12); border-left-color: #22c55e; }
+  .callout-warn { background: rgba(239, 68, 68, 0.12); border-left-color: #ef4444; }
+  .callout-info { background: rgba(59, 130, 246, 0.12); border-left-color: #3b82f6; }
+  .callout b.c-head { display: block; margin-bottom: 4px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .callout-tip b.c-head { color: #4ade80; }
+  .callout-warn b.c-head { color: #f87171; }
+  .callout-info b.c-head { color: #60a5fa; }
+
+  .lesson-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 13px;
+  }
+  .lesson-table th {
+    background: #1e3a8a;
+    color: #fff;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid #334155;
+  }
+  .lesson-table td {
+    padding: 7px 10px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    vertical-align: top;
+  }
+  .lesson-table tr:nth-child(even) td { background: #131c31; }
+
+  .mini-check {
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 18px;
+  }
+  .mini-check h4 { margin: 0 0 8px 0; color: #fbbf24; font-size: 14px; }
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .quiz-opt:hover { border-color: #3b82f6; }
+  .quiz-opt.correct { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; color: #86efac; }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5; }
+
+  /* PRACTICE VIEW (SPLIT: COACH+EDITOR | LIVE WINFORM) */
+  .practice-view {
+    flex: 1;
+    display: none;
+    grid-template-columns: 1fr 380px;
+    min-height: 0;
+  }
+  .practice-view.active { display: grid; }
+  .coach-pane {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .coach-box {
+    background: linear-gradient(180deg, #172554 0%, #0f172a 100%);
+    border: 1px solid #2563eb;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .step-card {
+    background: #0b1120;
+    border: 1px solid #334155;
+    border-left: 4px solid #fbbf24;
+    border-radius: 8px;
+    padding: 11px 13px;
+    margin-top: 10px;
+  }
+  .target-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #020617;
+    border: 1px dashed #475569;
+    padding: 8px 11px;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: #34d399;
+    margin-top: 8px;
+  }
+  .editor-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .editor-head {
+    background: #1e293b;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .done-lines {
+    background: #020617;
+    padding: 10px 14px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12.8px;
+    line-height: 1.6;
+    max-height: 220px;
+    overflow-y: auto;
+    border-bottom: 1px solid #1e293b;
+  }
+  .code-row { color: #e2e8f0; }
+  .code-row .ln { color: #475569; display: inline-block; width: 24px; user-select: none; }
+  .input-bar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #0b1120;
+  }
+  .code-input {
+    flex: 1;
+    background: #020617;
+    border: 1.5px solid #3b82f6;
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .fb-bar {
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: none;
+  }
+  .fb-bar.ok { display: block; background: rgba(34,197,94,0.16); color: #86efac; }
+  .fb-bar.err { display: block; background: rgba(239,68,68,0.16); color: #fca5a5; }
+
+  /* RIGHT SIMULATOR */
+  .sim-pane {
+    background: #0f172a;
+    border-left: 1px solid var(--border);
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sim-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .winform {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 2px solid #2563eb;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+  }
+  .winform.target-preview {
+    border-color: #475569;
+    opacity: 0.92;
+    transform: scale(0.98);
+    transform-origin: top center;
+  }
+  .winform.target-preview .wf-bar {
+    background: linear-gradient(90deg, #334155, #475569);
+  }
+  .winform.live-built {
+    border-color: #22c55e;
+  }
+  .empty-canvas {
+    border: 2px dashed #94a3b8;
+    border-radius: 8px;
+    padding: 22px 14px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: #e2e8f0;
+  }
+  .wf-appear {
+    animation: wfPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes wfPop {
+    0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .logic-chip {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .wf-bar {
+    background: linear-gradient(90deg, #1d4ed8, #2563eb);
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+  }
+  .wf-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+  .wf-field label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .wf-field input, .wf-field select {
+    width: 100%; padding: 7px 9px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 13px;
+  }
+  .wf-btn {
+    background: #2563eb; color: #fff; border: none; padding: 9px 12px; border-radius: 6px;
+    font-weight: 700; cursor: pointer; width: 100%; font-size: 13px;
+  }
+  .wf-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  .wf-out {
+    background: #e2e8f0; border: 1px dashed #64748b; padding: 9px 10px; border-radius: 6px;
+    font-weight: 700; font-size: 12.5px; min-height: 36px; white-space: pre-line;
+  }
+  .wf-msg {
+    background: #fff; color: #0f172a; border: 2px solid #0f172a; border-radius: 8px;
+    padding: 10px 12px; font-size: 12.5px; display: none;
+  }
+  .wf-msg.show { display: block; }
+  .traffic-box {
+    background: #1e293b; width: 66px; margin: 4px auto; padding: 10px; border-radius: 14px;
+    display: flex; flex-direction: column; gap: 8px; align-items: center;
+  }
+  .bulb { width: 36px; height: 36px; border-radius: 50%; background: #334155; border: 2px solid #0f172a; }
+  .bulb.red.on { background: #ef4444; box-shadow: 0 0 18px #ef4444; }
+  .bulb.yellow.on { background: #facc15; box-shadow: 0 0 18px #facc15; }
+  .bulb.green.on { background: #22c55e; box-shadow: 0 0 18px #22c55e; }
+  .rps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .rps-btn { padding: 8px 4px; border: 1.5px solid #2563eb; background: #fff; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; }
+  .db-card { background: #020617; border: 1px solid #334155; border-radius: 8px; padding: 10px; font-size: 11.5px; color: #94a3b8; display: none; }
+  .db-row { background: rgba(34,197,94,0.12); color: #86efac; padding: 4px 6px; border-radius: 4px; margin-top: 5px; font-family: monospace; }
+
+  /* EXAM ARENA VIEW */
+  .exam-view {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 28px 40px;
+    max-width: 920px;
+    width: 100%;
+    margin: 0 auto;
+    display: none;
+  }
+  .exam-view.active { display: block; }
+  .exam-q {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+  }
+  .exam-q h4 { margin: 0 0 8px 0; color: #93c5fd; font-size: 14px; }
+  .exam-exp {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgba(59,130,246,0.12);
+    font-size: 12.5px;
+    color: #cbd5e1;
+    display: none;
+  }
+  .exam-exp.show { display: block; }
+
+  @media (max-width: 1050px) {
+    body { height: auto; overflow: auto; }
+    .app-shell, .practice-view.active { grid-template-columns: 1fr; }
+    .sidebar { max-height: 230px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <span class="logo-tag">Sıfırdan C# & WinForms</span>
+    <span>Tam Eğitim Akademisi</span>
+  </div>
+  <div class="hud-pills">
+    <div class="pill">🏆 Rütbe: <b id="hudRank">Çaylak</b></div>
+    <div class="pill">⭐ XP: <b id="hudXp">0</b></div>
+    <div class="pill">🔥 Seri: <b id="hudStreak">0</b></div>
+    <div class="pill">✅ Tamamlanan: <b id="hudDone">0 / 31</b></div>
+  </div>
+  <div>
+    <button class="btn btn-sm" onclick="resetAll()">↺ İlerlemeyi Sıfırla</button>
+  </div>
+</header>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="side-head">📚 PDF Müfredatı + 25 Sınav Uygulaması</div>
+    <div class="nav-scroll" id="navScroll"></div>
+  </aside>
+
+  <section class="main-stage">
+    <div class="stage-tabs" id="stageTabs">
+      <div>
+        <b id="stageHeaderTitle" style="font-size:15px;">Modül</b>
+      </div>
+      <div class="tab-group" id="tabButtons">
+        <button class="tab-btn active" id="btnTabLearn" onclick="switchMode('learn')">📖 1. Önce Öğren (PDF Dersi)</button>
+        <button class="tab-btn" id="btnTabPractice" onclick="switchMode('practice')">⌨️ 2. Şimdi Kodla & Çalıştır</button>
+      </div>
+    </div>
+
+    <!-- 1. LEARN VIEW -->
+    <div class="learn-view" id="learnView"></div>
+
+    <!-- 2. PRACTICE VIEW -->
+    <div class="practice-view" id="practiceView">
+      <div class="coach-pane">
+        <div class="coach-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="background:#2563eb; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800;" id="pBadge">Uygulama</span>
+            <span style="font-size:12px; color:#93c5fd;" id="pStepCount">Adım 1 / 3</span>
+          </div>
+          <h3 style="margin:8px 0 4px; font-size:16.5px;" id="pTitle"></h3>
+          <p style="margin:0; font-size:13px; color:#cbd5e1;" id="pExplain"></p>
+
+          <div class="step-card">
+            <div style="font-size:11px; font-weight:800; color:#fbbf24; text-transform:uppercase;" id="pStepLbl">Şimdi Şunu Yaz:</div>
+            <div style="font-size:13.5px; margin-top:4px;" id="pStepInst"></div>
+            <div class="target-box">
+              <span id="pTargetCode"></span>
+              <button class="btn btn-sm" onclick="autoFill()">⚡ Otomatik Yaz</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="editor-box">
+          <div class="editor-head">
+            <span>📄 Form1.cs — <b>button1_Click(...)</b></span>
+            <span id="pLockText" style="color:#fbbf24;">🔒 Tüm adımları yazarak Form'u aç!</span>
+          </div>
+          <div class="done-lines" id="pDoneLines"></div>
+          <div class="input-bar">
+            <input type="text" id="pInput" class="code-input" placeholder="Yukarıdaki kodu yaz ve Enter'a bas..." autocomplete="off" spellcheck="false">
+            <button class="btn btn-primary" onclick="checkPracticeStep()">Kontrol Et ↵</button>
+          </div>
+          <div class="fb-bar" id="pFeedback"></div>
+        </div>
+      </div>
+
+      <aside class="sim-pane">
+        <div class="sim-section-head">
+          <span>🎯 HEDEF: BU UYGULAMAYI YAPACAKSINIZ</span>
+          <span style="color:#93c5fd;">Örnek Çıktı</span>
+        </div>
+        <div class="winform target-preview">
+          <div class="wf-bar"><span id="wfTargetTitle">Form1</span><span>— □ ✕</span></div>
+          <div class="wf-body" id="wfTargetBody"></div>
+        </div>
+
+        <div class="sim-section-head" style="margin-top:4px;">
+          <span>🔨 SENİN İNŞA ETTİĞİN FORM (0'dan Oluşur)</span>
+          <span id="simBadge" style="color:#fbbf24;">0%</span>
+        </div>
+        <div class="winform live-built">
+          <div class="wf-bar"><span id="wfTitle">Form1</span><span>— □ ✕</span></div>
+          <div class="wf-body" id="wfBody"></div>
+        </div>
+        <div class="wf-msg" id="wfMsg">
+          <b style="color:#1d4ed8;">💬 MessageBox.Show()</b>
+          <div id="wfMsgText" style="margin-top:4px;"></div>
+        </div>
+        <div class="db-card" id="dbCard">
+          <b>🗄️ Simüle Veritabanı Kayıtları:</b>
+          <div id="dbRows"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 3. EXAM VIEW (20 QUESTIONS FROM PDF) -->
+    <div class="exam-view" id="examView"></div>
+  </section>
+</div>
+
+<script>
+// =========================================================================
+// PART 1: FULL 40-PAGE PDF CURRICULUM MODULES (LEARN FIRST -> THEN CODE!)
+// =========================================================================
+const MODULES = [
+  {
+    id: "m0",
+    group: "📘 1. PDF Sıfırdan Dersler (Bölüm 0–5)",
+    title: "Bölüm 0: Windows Forms Mantığı",
+    hasLearn: true,
+    learnHtml: `
+      <h1>Bölüm 0: Hiç Bilmeyenler İçin Windows Forms Mantığı</h1>
+      <p>Daha önce hiç kod yazmadıysan endişelenme! Programlamayı <b>mutfakta tost yapmaya</b> benzetebilirsin:</p>
+      <div class="callout callout-tip">
+        <b class="c-head">Arkadaşlarına Böyle Anlat (Mutfak Benzetmesi)</b>
+        Ekrandaki kutucuklar (<code>TextBox</code>) malzemeyi aldığımız tezgâhtır. Üzerine bastığımız düğme (<code>Button</code>) makinenin çalıştırma tuşudur. İçine yazdığımız C# kodları tarifimizdir. Sonucu gösterdiğimiz etiket (<code>Label</code>) veya mesaj kutusu (<code>MessageBox</code>) ise servis tabağıdır!
+      </div>
+      <h2>Windows Forms'ta 5 Adımlı Altın Akış</h2>
+      <ol>
+        <li><b>Giriş (Input):</b> <code>textBox1.Text</code> — Kullanıcı kutuya ne yazarsa yazsın bilgisayar bunu <b>her zaman yazı (string)</b> olarak verir!</li>
+        <li><b>Tip Dönüşümü:</b> <code>Convert.ToInt32(...)</code> veya <code>int.Parse(...)</code> — Matematik yapabilmek için yazıyı sayıya çeviririz.</li>
+        <li><b>İşlem ve Karar:</b> <code>+ - * / %</code> veya <code>if-else / switch</code> ile hesaplarız.</li>
+        <li><b>Metne Çevirme:</b> <code>sonuc.ToString()</code> — Etiketler (<code>Label</code>) sadece yazı kabul ettiği için sayıyı tekrar yazıya çeviririz.</li>
+        <li><b>Çıkış (Output):</b> <code>label1.Text = ...</code> veya <code>MessageBox.Show(...)</code>.</li>
+      </ol>
+      <h2>En Önemli 5 Görsel Kontrol &amp; (Name) vs Text Tuzağı</h2>
+      <table class="lesson-table">
+        <thead><tr><th>Kontrol</th><th>Görevi</th><th>Kod Kullanımı</th></tr></thead>
+        <tbody>
+          <tr><td><code>Form</code></td><td>Ana uygulama penceresi</td><td><code>this.Text = "Sınav Uygulaması";</code></td></tr>
+          <tr><td><code>Label</code></td><td>Sonuç veya açıklama yazısı</td><td><code>lblSonuc.Text = "Merhaba";</code></td></tr>
+          <tr><td><code>TextBox</code></td><td>Kullanıcının veri yazdığı kutu</td><td><code>string ad = txtAd.Text;</code></td></tr>
+          <tr><td><code>Button</code></td><td>Çift tıklayınca kodu çalıştırır</td><td><code>button1_Click(...)</code> içine yazılır</td></tr>
+          <tr><td><code>MessageBox</code></td><td>Ekrana uyarı penceresi açar</td><td><code>MessageBox.Show("Giriş Başarılı");</code></td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-warn">
+        <b class="c-head">Sınav Tuzağı: (Name) ile Text Özelliğini Karıştırma!</b>
+        <b>Text</b> kullanıcının ekranda gördüğü yazıdır (Örn: butonun üstünde <code>"Kaydet"</code> yazar).<br>
+        <b>(Name)</b> ise o nesnenin <b>C# kodu içindeki kimlik adıdır</b> (Örn: <code>btnKaydet</code>, <code>txtIsim</code>). Boşluk ve Türkçe harf içermez!<br>
+        Ayrıca her komut satırının sonuna noktalı virgül <code>;</code> konur! (Sadece <code>if (...)</code>, <code>else</code> başlıklarına konmaz.)
+      </div>
+      <div class="mini-check">
+        <h4>🎯 Mini Kontrol: Kullanıcı <code>txtYas</code> kutusuna <code>21</code> yazdığında <code>txtYas.Text</code> bize hangi tipte veri verir?</h4>
+        <button class="quiz-opt" onclick="answerMini(this, false)">A) int (tam sayı) olarak verir</button>
+        <button class="quiz-opt" onclick="answerMini(this, true)">B) string (yazı) olarak verir, sayıya çevirmemiz gerekir</button>
+        <button class="quiz-opt" onclick="answerMini(this, false)">C) bool (true/false) olarak verir</button>
+      </div>
+    `,
+    wfTitle: "İlk Form Uygulamam",
+    type: "m0_intro",
+    explain: "Şimdi öğrendiklerini uygula! Pencere başlığını değiştir, txtAd kutusundan ismi oku ve Label ile MessageBox'a yazdır.",
+    steps: [
+      { inst: "Formun başlık çubuğunu 'İlk Uygulamam' yap:", code: 'this.Text = "İlk Uygulamam";' },
+      { inst: "txtAd kutusundaki yazıyı string değişkene al:", code: 'string isim = txtAd.Text;' },
+      { inst: "Etikete 'Merhaba ' + isim yazdır ve MessageBox göster:", code: 'lblMesaj.Text = "Merhaba " + isim; MessageBox.Show("Hoş geldin " + isim);' }
+    ]
+  },
+  {
+    id: "m1",
+    group: "📘 1. PDF Sıfırdan Dersler (Bölüm 0–5)",
+    title: "Bölüm 1: Değişkenler, 14 Veri Tipi & Sabitler",
+    hasLearn: true,
+    learnHtml: `
+      <h1>Bölüm 1: Değişkenler, 14 Veri Tipi (.NET CTS), Kurallar ve Sabitler</h1>
+      <p>Değişkenler, RAM (bellek) üzerinde veri sakladığımız isimli kutulardır. Bir değişkene yeni değer atadığında eski değer silinir, en son atanan değer kalır.</p>
+      <h2>C# Veri Tipleri ve .NET (CTS) Karşılıkları Tablosu</h2>
+      <table class="lesson-table">
+        <thead><tr><th>C# Tipi</th><th>.NET (CTS) Adı</th><th>Boyut</th><th>Grup</th><th>Değer Aralığı / Özelliği</th></tr></thead>
+        <tbody>
+          <tr><td><code>byte</code></td><td><code>Byte</code></td><td>1 byte</td><td>Unsigned</td><td><code>0</code> ile <code>255</code> arası (Yaş, not — negatif olamaz!)</td></tr>
+          <tr><td><code>sbyte</code></td><td><code>SByte</code></td><td>1 byte</td><td>Signed</td><td><code>-128</code> ile <code>127</code> arası</td></tr>
+          <tr><td><code>short</code> / <code>ushort</code></td><td><code>Int16</code> / <code>UInt16</code></td><td>2 byte</td><td>Signed / Unsigned</td><td>short: <code>-32.768..32.767</code> | ushort: <code>0..65.535</code></td></tr>
+          <tr><td><code>int</code> / <code>uint</code></td><td><code>Int32</code> / <code>UInt32</code></td><td>4 byte</td><td>Signed / Unsigned</td><td>int: <code>±2.14 milyar</code> (En sık kullanılan tam sayı!)</td></tr>
+          <tr><td><code>long</code> / <code>ulong</code></td><td><code>Int64</code> / <code>UInt64</code></td><td>8 byte</td><td>Signed / Unsigned</td><td>Çok büyük tam sayılar (<code>ulong</code> negatif alamaz!)</td></tr>
+          <tr><td><code>float</code> / <code>double</code></td><td><code>Single</code> / <code>Double</code></td><td>4 / 8 byte</td><td>Signed</td><td>Virgüllü sayılar (<code>double</code> standarttır!)</td></tr>
+          <tr><td><code>decimal</code></td><td><code>Decimal</code></td><td>12 byte*</td><td>Signed</td><td>Hassas parasal hesaplar (*Kitap tablosunda 12 byte geçer)</td></tr>
+          <tr><td><code>char</code></td><td><code>Char</code></td><td>2 byte</td><td>-</td><td>Tek karakter, tek tırnak: <code>'A'</code></td></tr>
+          <tr><td><code>string</code></td><td><code>String</code></td><td>Değişken</td><td>-</td><td>Metin, çift tırnak: <code>"Talha Temel"</code></td></tr>
+          <tr><td><code>bool</code></td><td><code>Boolean</code></td><td>1 byte</td><td>-</td><td>Sadece <code>true</code> veya <code>false</code></td></tr>
+        </tbody>
+      </table>
+      <h2>Değişken İsimlendirme Kuralları (Banko Sınav Sorusu!)</h2>
+      <ul>
+        <li><b>Sayı ile başlayamaz:</b> <code>int 1sayi;</code> ❌ HATA | <code>int sayi1;</code> ✅ DOĞRU</li>
+        <li><b>Alt tire (<code>_</code>) hariç özel sembol olamaz:</b> <code>int not-1;</code> ❌ HATA | <code>int _not;</code> ✅ DOĞRU</li>
+        <li><b>Reserved Words (Ayrılmış Kelimeler) yasaktır:</b> <code>int finally;</code>, <code>string return;</code>, <code>string public;</code> ❌ HATA!</li>
+        <li><b>Türkçe karakter (ğ, ü, ş, ı, ö, ç) kullanma:</b> İngilizce Windows'ta derleme hatası çıkarır!</li>
+        <li><b>Tek satırda çoklu tanımlama:</b> Aynı tipler virgülle (<code>int a, b;</code> ✅), farklı tipler noktalı virgülle (<code>int a; string b;</code> ✅) ayrılır. <code>byte yas, int yil;</code> ❌ HATADIR!</li>
+      </ul>
+      <div class="callout callout-warn">
+        <b class="c-head">Kapsayan Kümeler &amp; const Sabitler</b>
+        • Küçük tip büyük tipe otomatik sığar: <code>byte b = 50; int a = b;</code> ✅<br>
+        • <b>2 Büyük Tuzak:</b> <code>decimal</code> ile <code>double</code> birbirini kapsamaz! <code>int</code> değişkeni <code>ulong</code> içine doğrudan atanamaz (çünkü int negatif olabilir)!<br>
+        • <code>const double pi = Math.PI;</code> -> Sabitlere sonradan yeni değer atanamaz!
+      </div>
+      <div class="mini-check">
+        <h4>🎯 Mini Kontrol: Aşağıdaki değişken tanımlamalarından hangisi C# kurallarına uygundur?</h4>
+        <button class="quiz-opt" onclick="answerMini(this, false)">A) int 2not = 50;</button>
+        <button class="quiz-opt" onclick="answerMini(this, false)">B) byte yas, int yil;</button>
+        <button class="quiz-opt" onclick="answerMini(this, true)">C) short _sayac = 10;</button>
+      </div>
+    `,
+    wfTitle: "Sabit (const) ve Kapasite Uygulaması",
+    type: "m1_const",
+    explain: "const double piSayisi sabitini tanımlayıp yarıçaptan dairenin alanını hesaplayalım!",
+    steps: [
+      { inst: "Pi sayısını değişmez sabit (const) olarak tanımla:", code: 'const double piSayisi = 3.14;' },
+      { inst: "Yarıçapı txtYaricap kutusundan double olarak oku:", code: 'double r = double.Parse(txtYaricap.Text);' },
+      { inst: "Alanı (piSayisi * r * r) hesapla ve Label'a yaz:", code: 'double alan = piSayisi * r * r; lblSonuc.Text = "Alan: " + alan.ToString();' }
+    ]
+  },
+  {
+    id: "m2",
+    group: "📘 1. PDF Sıfırdan Dersler (Bölüm 0–5)",
+    title: "Bölüm 2: String.Format & Kurtarma Karakterleri",
+    hasLearn: true,
+    learnHtml: `
+      <h1>Bölüm 2: String.Format, Belirteçler (C, D, N, F, X) ve Kaçış Karakterleri</h1>
+      <p>Metinlerin içine değişken yerleştirmek için <code>{0}</code>, <code>{1}</code>, <code>{2}</code> indeksleri kullanılır. İndeks sırası karışık olabilir (<code>{1} - {0}</code> ✅) ama dışarıdaki veri sayısını aşan indeks yazılırsa (4 veri varken <code>{4}</code> yazmak) hata verir!</p>
+      <table class="lesson-table">
+        <thead><tr><th>Belirteç</th><th>Adı</th><th>Ne Yapar?</th><th>Örnek ve Çıktı</th></tr></thead>
+        <tbody>
+          <tr><td><code>{0:C2}</code></td><td>Currency (Para)</td><td>Para birimi yazar, <b>5 ve üstünü yukarı yuvarlar!</b></td><td><code>12.98566</code> -> <code>12,99 ₺</code></td></tr>
+          <tr><td><code>{0:D5}</code></td><td>Decimal (Basamak)</td><td><b>Sadece tam sayılarda!</b> Soluna sıfır ekler.</td><td><code>546</code> -> <code>00546</code></td></tr>
+          <tr><td><code>{0:N2}</code></td><td>Number</td><td>Binlik nokta koyar, virgülden sonra 2 hane alır.</td><td><code>10000</code> -> <code>10.000,00</code></td></tr>
+          <tr><td><code>{0:F1}</code></td><td>Fixed-point</td><td>Binlik nokta <b>koymadan</b> virgülden sonrasını ayarlar.</td><td><code>1000.324</code> -> <code>1000,3</code></td></tr>
+          <tr><td><code>{0:X}</code> / <code>{0:X5}</code></td><td>Hexadecimal (16'lık)</td><td><b>Sadece tam sayılarda!</b> 10=A, 11=B, 12=C, 13=D, 14=E, 15=F</td><td><code>12</code> -> <code>0000C</code></td></tr>
+        </tbody>
+      </table>
+      <h2>Kurtarma (Kaçış) Karakterleri (<code>\</code>)</h2>
+      <p><code>\n</code>: Alt satıra geçer | <code>\t</code>: Yatay Tab boşluğu | <code>\"</code>: Çift tırnak yazar | <code>\\</code>: Ters bölü yazar.</p>
+      <div class="callout callout-info">
+        <b class="c-head">PDF Notu: 3 Konsol Okuma Metodunun Farkı (Test Soruları İçin)</b>
+        • <code>Console.ReadLine()</code> -> Enter bekler, satırı <b>string</b> döndürür.<br>
+        • <code>Console.ReadKey()</code> -> Enter beklemez, tek tuşu <b>ConsoleKeyInfo</b> döndürür.<br>
+        • <code>Console.Read()</code> -> Enter bekler, ilk karakterin <b>ASCII numarasını (int)</b> döndürür.
+      </div>
+      <div class="mini-check">
+        <h4>🎯 Mini Kontrol: <code>String.Format("{0:D4} - {1:X}", 25, 15)</code> çıktısı nedir?</h4>
+        <button class="quiz-opt" onclick="answerMini(this, true)">A) 0025 - F</button>
+        <button class="quiz-opt" onclick="answerMini(this, false)">B) 2500 - 15</button>
+        <button class="quiz-opt" onclick="answerMini(this, false)">C) 0025 - E</button>
+      </div>
+    `,
+    wfTitle: "Fatura ve Çoklu Formatlayıcı",
+    type: "m2_format",
+    explain: "Fatura numarasını 5 haneli sıfır dolgulu (D5) ve 16'lık kod (X4), tutarı ise para formatında (C2) yazdıralım!",
+    steps: [
+      { inst: "Fatura numarasını int, tutarı double olarak oku:", code: 'int no = int.Parse(txtNo.Text); double tutar = double.Parse(txtTutar.Text);' },
+      { inst: "String.Format ile {0:D5}, {0:X4} ve {1:C2} kullanarak Label'a yaz:", code: 'lblSonuc.Text = String.Format("Fiş: {0:D5} (Hex: {0:X4})\\nTutar: {1:C2}", no, tutar);' }
+    ]
+  },
+  {
+    id: "m3",
+    group: "📘 1. PDF Sıfırdan Dersler (Bölüm 0–5)",
+    title: "Bölüm 3: Tip Dönüşümleri & Hatalar",
+    hasLearn: true,
+    learnHtml: `
+      <h1>Bölüm 3: Tip Dönüşümleri (Convert, Parse, Cast) ve 2 Büyük Hata</h1>
+      <p>Windows Forms'ta <code>textBox1.Text</code> daima <code>string</code> gelir. Sayıya çevirmek için 3 yol vardır:</p>
+      <ul>
+        <li><b>1. İstemsiz (Implicit):</b> Küçük sayısal tipi büyük sayısal tipe atama (<code>int x = byteSayi;</code>).</li>
+        <li><b>2. İstemli (Explicit Cast <code>(int)</code>):</b> Büyükten küçüğe zorla çevirme (<code>int t = (int)3.99;</code> -> <code>3</code> olur, virgülden sonrası atılır!). <b>⚠️ DİKKAT:</b> <code>(int)"123"</code> YASAKTIR, string üzerinde çalışmaz!</li>
+        <li><b>3. Convert &amp; Parse:</b> <code>Convert.ToInt32(veri)</code> her tipten veri alır; <code>int.Parse(sadeceString)</code> <b>yalnızca string</b> alır!</li>
+      </ul>
+      <div class="callout callout-info">
+        <b class="c-head">Özel Dönüşüm Kuralları (PDF s.18)</b>
+        • <code>Convert.ToBoolean(0)</code> -> <code>false</code>, sıfır dışındaki TÜM sayılar (<code>-3</code>, <code>5</code>) -> <code>true</code>!<br>
+        • <code>DateTime dt = Convert.ToDateTime(txtTarih.Text);</code> ve <code>TimeSpan fark = DateTime.Now - dt;</code> ile iki tarih arası gün bulunur.
+      </div>
+      <div class="callout callout-warn">
+        <b class="c-head">Çalışma Zamanında Patlayan 2 Büyük Hata</b>
+        1. <b>OverflowException (Taşma):</b> Veri sayıdır ama hedef tipe sığmaz! Örn: <code>byte.Parse("457")</code> (byte max 255!) veya <code>Convert.ToUInt64(-65)</code> (ulong negatif almaz!).<br>
+        2. <b>FormatException (Biçim):</b> Veri hedef tipin formatına uymaz! Örn: <code>Convert.ToInt32("123,4")</code> veya <code>char.Parse("mfa")</code> veya boş TextBox'ı <code>int.Parse("")</code> yapmak!
+      </div>
+      <div class="mini-check">
+        <h4>🎯 Mini Kontrol: <code>int a = 300; byte b = Convert.ToByte(a);</code> kodu çalıştırılırsa ne olur?</h4>
+        <button class="quiz-opt" onclick="answerMini(this, false)">A) FormatException hatası verir</button>
+        <button class="quiz-opt" onclick="answerMini(this, true)">B) OverflowException (Taşma) hatası verir</button>
+        <button class="quiz-opt" onclick="answerMini(this, false)">C) b değişkeni 255 olur</button>
+      </div>
+    `,
+    wfTitle: "Doğum Tarihinden Yaş & Gün Hesabı",
+    type: "m3_date",
+    explain: "Kullanıcının girdiği doğum tarihini Convert.ToDateTime ile tarihe çevirip kaç gündür dünyada olduğunu hesaplayalım!",
+    steps: [
+      { inst: "txtTarih.Text metnini DateTime tipine çevir:", code: 'DateTime dogum = Convert.ToDateTime(txtTarih.Text);' },
+      { inst: "Şimdiki zamandan doğum tarihini çıkarıp TimeSpan elde et:", code: 'TimeSpan fark = DateTime.Now - dogum;' },
+      { inst: "TotalDays değerini (int) cast ile tam sayıya çevirip Label'a yaz:", code: 'int gun = (int)fark.TotalDays; lblSonuc.Text = gun + " gündür dünyadasınız!";' }
+    ]
+  },
+  {
+    id: "m4",
+    group: "📘 1. PDF Sıfırdan Dersler (Bölüm 0–5)",
+    title: "Bölüm 4: Operatörler & ++ / -- Tuzağı",
+    hasLearn: true,
+    learnHtml: `
+      <h1>Bölüm 4: Aritmetik Operatörler, Atama Yasaları ve <code>say++</code> vs <code>++say</code></h1>
+      <ul>
+        <li><b><code>+</code> Parantez Tuzağı:</b> <code>"Sonuç: " + 12 + 13</code> -> <code>"Sonuç: 1213"</code> yazar! Doğrusu: <code>"Sonuç: " + (12 + 13)</code> -> <code>"Sonuç: 25"</code>.</li>
+        <li><b><code>%</code> (Mod Alma):</b> Bölümden kalanı verir. <code>7 % 10</code> = <b>7</b>'dir (0 değil!).</li>
+        <li><b>Atama (<code>=</code>) Yasası:</b> Eşittirin sol tarafı daima tek bir değişken olmalıdır (<code>a + b = c;</code> ❌ HATADIR!).</li>
+        <li><b>Bileşik Atama:</b> <code>s += 10;</code> (<code>s = s + 10</code>), <code>s *= 2;</code>, <code>s -= 5;</code>, <code>s /= 2;</code>. (Adım adım çarpmada başlangıç değeri etkisiz eleman <code>1</code> verilir!).</li>
+      </ul>
+      <div class="callout callout-warn">
+        <b class="c-head">Sınavın 1 Numaralı Sorusu: ++ Sağda mı, Solda mı?</b>
+        • <code>byte say = 123; int a = say++;</code> -> <b>++ sağda!</b> Önce eski değer (<code>123</code>) <code>a</code>'ya verilir, sonra <code>say</code> 124 olur! (Sonuç: <code>a = 123, say = 124</code>)<br>
+        • <code>byte say = 123; int b = ++say;</code> -> <b>++ solda!</b> Önce <code>say</code> 124 yapılır, sonra <code>b</code>'ye verilir! (Sonuç: <code>b = 124, say = 124</code>)
+      </div>
+      <div class="mini-check">
+        <h4>🎯 Mini Kontrol: <code>int x = 10; int y = x++; int z = ++x;</code> sonunda <code>y</code> ve <code>z</code> kaç olur?</h4>
+        <button class="quiz-opt" onclick="answerMini(this, false)">A) y = 11, z = 12</button>
+        <button class="quiz-opt" onclick="answerMini(this, true)">B) y = 10, z = 12</button>
+        <button class="quiz-opt" onclick="answerMini(this, false)">C) y = 10, z = 11</button>
+      </div>
+    `,
+    wfTitle: "++ / -- ve Mod (%) Laboratuvarı",
+    type: "m4_ops",
+    explain: "Kullanıcının girdiği sayıyı bileşik atama (+=) ve sonek/önek (++/--) ile işleyip ekrana yazdıralım.",
+    steps: [
+      { inst: "Kutudaki sayıyı int'e çevir:", code: 'int s = int.Parse(txtSayi.Text);' },
+      { inst: "s++ değerini a'ya, ++s değerini b'ye ata ve kalanını (s % 2) bul:", code: 'int a = s++; int b = ++s; lblSonuc.Text = "a=" + a + ", b=" + b + ", Son s=" + s;' }
+    ]
+  },
+  {
+    id: "m5",
+    group: "📘 1. PDF Sıfırdan Dersler (Bölüm 0–5)",
+    title: "Bölüm 5: If-Else, Mantık, ?: ve Switch-Case",
+    hasLearn: true,
+    learnHtml: `
+      <h1>Bölüm 5: Karar Yapıları (<code>if-else</code>, <code>&&</code>, <code>||</code>, <code>?:</code> ve <code>switch-case</code>)</h1>
+      <ul>
+        <li><b>Karşılaştırma:</b> <code>==</code> (eşit mi?), <code>!=</code> (farklı mı?), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. (Tek <code>=</code> atamadır, <code>if</code> içinde eşitlik için hep <code>==</code> kullanılır!).</li>
+        <li><b><code>&&</code> (VE):</b> Her iki şart da <code>true</code> olmalıdır (Örn: Kullanıcı adı VE Şifre doğruysa).</li>
+        <li><b><code>||</code> (VEYA):</b> En az bir şartın <code>true</code> olması yeterlidir.</li>
+        <li><b><code>!</code> (DEĞİL):</b> <code>!true</code> -> <code>false</code>, <code>!false</code> -> <code>true</code>.</li>
+      </ul>
+      <div class="callout callout-warn">
+        <b class="c-head">Süslü Parantez { } ve switch-case Kuralları</b>
+        • <code>if</code> veya <code>else</code> altında <code>{ }</code> koymazsan <b>YALNIZCA ilk satır</b> şarta bağlı olur, 2. satır şart yanlış olsa bile HER ZAMAN çalışır!<br>
+        • <code>?:</code> Ternary: <code>lbl.Text = (ort &gt;= 50) ? "Geçti" : "Kaldı";</code><br>
+        • <code>switch-case</code> içinde her <code>case</code> ve <code>default</code> sonuna <b><code>break;</code></b> yazmak zorunludur! Kitapta <code>switch (a != b) { case true: ... break; case false: ... break; }</code> kalıbı çok kullanılır.
+      </div>
+      <div class="mini-check">
+        <h4>🎯 Mini Kontrol: <code>if (false) lbl.Text = "A"; lbl.Text = "B";</code> çalıştırılırsa Label'da ne yazar?</h4>
+        <button class="quiz-opt" onclick="answerMini(this, false)">A) Hiçbir şey yazmaz</button>
+        <button class="quiz-opt" onclick="answerMini(this, true)">B) "B" yazar (Çünkü { } yok, 2. satır if'in dışındadır)</button>
+        <button class="quiz-opt" onclick="answerMini(this, false)">C) "A" yazar</button>
+      </div>
+    `,
+    wfTitle: "Karar Yapısı Pratiği",
+    type: "m5_dec",
+    explain: "Öğrendiğin switch (sayi % 2 == 0) mantıksal switch yapısını şimdi kendin kodla!",
+    steps: [
+      { inst: "Sayıyı int olarak oku:", code: 'int s = Convert.ToInt32(txtSayi.Text);' },
+      { inst: "switch içinde s % 2 == 0 kontrolü yapıp case true / case false yaz:", code: 'switch (s % 2 == 0) { case true: lblSonuc.Text = "Çift Sayı"; break; case false: lblSonuc.Text = "Tek Sayı"; break; }' }
+    ]
+  },
+
+  // =========================================================================
+  // PART 2: MAIN GAME MISSIONS (TALHA TEMEL REGISTER, TRAFFIC LIGHT, RPS)
+  // =========================================================================
+  {
+    id: "g1",
+    group: "🎮 2. Ana Oyun Görevleri (Özel Projeler)",
+    title: "Kayıt & 18+ Yaş Kontrolü (Talha Temel)",
+    hasLearn: true,
+    learnHtml: `
+      <h1>Proje 1: İsim, E-Posta ve Yaş Kontrolü ile Veritabanı Kaydı</h1>
+      <p>Bu görev tam olarak senin verdiğin senaryodur! Formumuzda 3 adet <code>TextBox</code> var: <code>isimsoyisim</code>, <code>eposta</code> ve <code>yas</code>.</p>
+      <div class="callout callout-info">
+        <b class="c-head">Adım Adım Mantık</b>
+        1. <code>isimsoyisim.Text</code> ve <code>eposta.Text</code> zaten <code>string</code> geldiği için doğrudan değişkenlere alırız.<br>
+        2. <code>yas.Text</code> de başlangıçta <b>string</b> gelir! <code>if (yas.Text &gt; 18)</code> yazarsan C# hata verir çünkü yazıyla sayı karşılaştırılamaz.<br>
+        3. Bu yüzden önce <code>int yasSayi = Convert.ToInt32(yas.Text);</code> yaparız.<br>
+        4. Sonra <code>if (yasSayi &gt; 18)</code> ise <code>MessageBox.Show("Giriş Başarılı"); x = 1;</code> değilse <code>x = 0;</code> yaparız.<br>
+        5. Son adımda <code>if (x == 1)</code> ise kullanıcıyı veritabanına kaydedip içeri alırız!
+      </div>
+      <p>Hadi şimdi üstteki <b>"⌨️ 2. Şimdi Kodla & Çalıştır"</b> sekmesine geçip bu kodları satır satır yazarak canlı çalıştıralım!</p>
+    `,
+    wfTitle: "Kullanıcı Kayıt ve Giriş Kapısı",
+    type: "register",
+    explain: "TALHA TEMEL, ilerican121@gmail.com ve Yaş 21 bilgilerini okuyup Convert.ToInt32 ile çevireceğiz; yaş > 18 ise x=1 yapıp veritabanına kaydedeceğiz!",
+    steps: [
+      { inst: "İsim Soyisim kutusundan (isimsoyisim.Text) veriyi string değişkene al:", code: 'string isim = isimsoyisim.Text;' },
+      { inst: "E-posta kutusundan (eposta.Text) veriyi string değişkene al:", code: 'string mail = eposta.Text;' },
+      { inst: "Yaş kutusundaki yazıyı Convert.ToInt32 ile tam sayıya çevir:", code: 'int yasSayi = Convert.ToInt32(yas.Text);' },
+      { inst: "Kontrol değişkeni x'i 0 olarak başlat:", code: 'int x = 0;' },
+      { inst: "Yaş > 18 ise 'Giriş Başarılı' gösterip x=1 yap, değilse 'Giriş Başarısız' gösterip x=0 yap:", code: 'if (yasSayi > 18) { MessageBox.Show("Giriş Başarılı"); x = 1; } else { MessageBox.Show("Giriş Başarısız"); x = 0; }' },
+      { inst: "Eğer x == 1 ise kullanıcıyı veritabanına kaydet ve içeri al:", code: 'if (x == 1) { lblDurum.Text = isim + " veritabanına kaydedildi ve içeri alındı!"; }' }
+    ]
+  },
+  {
+    id: "g2",
+    group: "🎮 2. Ana Oyun Görevleri (Özel Projeler)",
+    title: "Trafik Lambası Oyunu",
+    hasLearn: true,
+    learnHtml: `
+      <h1>Proje 2: Akıllı Trafik Lambası Uygulaması</h1>
+      <p>Windows Forms'ta <code>ComboBox</code> üzerinden seçilen renge göre (<code>"Kırmızı"</code>, <code>"Sarı"</code>, <code>"Yeşil"</code>) <code>switch-case</code> kullanarak trafik lambasını yakacağız.</p>
+      <div class="callout callout-tip">
+        <b class="c-head">Neden switch-case?</b>
+        Elinde sabit seçenekler (Kırmızı, Sarı, Yeşil) olduğunda <code>switch (renk)</code> yazmak kodu hem çok temiz yapar hem de sınavda tam puan getirir. Her <code>case</code> sonuna <code>break;</code> koymayı unutma!
+      </div>
+    `,
+    wfTitle: "Akıllı Trafik Lambası",
+    type: "traffic",
+    explain: "Seçilen renge göre switch-case ile ışığı yak ve sürücüye DUR / HAZIRLAN / GEÇ yazdır!",
+    steps: [
+      { inst: "ComboBox'taki seçili rengi string değişkene al:", code: 'string renk = cmbRenk.Text;' },
+      { inst: "switch-case ile Kırmızı, Sarı ve Yeşil durumlarını yaz:", code: 'switch (renk) { case "Kırmızı": lblDurum.Text = "DUR!"; break; case "Sarı": lblDurum.Text = "HAZIRLAN!"; break; case "Yeşil": lblDurum.Text = "GEÇ!"; break; }' }
+    ]
+  },
+  {
+    id: "g3",
+    group: "🎮 2. Ana Oyun Görevleri (Özel Projeler)",
+    title: "Taş - Kağıt - Makas Oyunu",
+    hasLearn: true,
+    learnHtml: `
+      <h1>Proje 3: Bilgisayara Karşı Taş - Kağıt - Makas Oyunu</h1>
+      <p>C#'ta bilgisayara rastgele seçim yaptırmak için <code>Random</code> sınıfı kullanılır:</p>
+      <div class="code-sample">Random rnd = new Random();
+int pc = rnd.Next(1, 4); // 1, 2 veya 3 üretir (4 dahil değildir!)
+// 1 = Taş, 2 = Kağıt, 3 = Makas</div>
+      <p>Ardından oyuncunun seçimi (<code>secim</code>) ile bilgisayarın seçimini (<code>pc</code>) <code>&&</code> (VE) ve <code>||</code> (VEYA) operatörleriyle kıyaslarız!</p>
+    `,
+    wfTitle: "Taş - Kağıt - Makas Arenası",
+    type: "rps",
+    explain: "Random ile bilgisayara 1-3 arası hamle ürettir ve if-else ile kazananı belirle!",
+    steps: [
+      { inst: "Random nesnesini oluştur:", code: 'Random rnd = new Random();' },
+      { inst: "Bilgisayar için 1 ile 3 arasında rastgele sayı üret:", code: 'int pc = rnd.Next(1, 4);' },
+      { inst: "Beraberlik durumunu kontrol et:", code: 'if (secim == pc) { lblSonuc.Text = "Berabere!"; }' },
+      { inst: "Kazanma şartlarını && ve || ile kontrol et:", code: 'else if ((secim == 1 && pc == 3) || (secim == 2 && pc == 1) || (secim == 3 && pc == 2)) { lblSonuc.Text = "Kazandın!"; } else { lblSonuc.Text = "Bilgisayar Kazandı!"; }' }
+    ]
+  },
+
+  // =========================================================================
+  // PART 3: 25 EXAM APPS FROM THE IMAGE (FULL CODE + LIVE SIMULATOR)
+  // =========================================================================
+  { id: "e1", group: "📝 3. 25 Sınav Uygulaması (1–10)", title: "1. İki Sayıyı Toplama", hasLearn: false, wfTitle: "İki Sayıyı Toplama", type: "two_num", op: "add",
+    explain: "İki TextBox'tan gelen metinleri Convert.ToInt32 ile sayıya çevirip toplayalım.",
+    steps: [
+      { inst: "1. sayıyı oku:", code: 'int s1 = Convert.ToInt32(txtSayi1.Text);' },
+      { inst: "2. sayıyı oku:", code: 'int s2 = Convert.ToInt32(txtSayi2.Text);' },
+      { inst: "Toplayıp ToString() ile Label'a yaz:", code: 'lblSonuc.Text = (s1 + s2).ToString();' }
+    ]
+  },
+  { id: "e2", group: "📝 3. 25 Sınav Uygulaması (1–10)", title: "2. İki Sayıyı Çıkarma", hasLearn: false, wfTitle: "İki Sayıyı Çıkarma", type: "two_num", op: "sub",
+    explain: "İki sayıyı double.Parse ile okuyup farkını yazdıralım.",
+    steps: [
+      { inst: "İki sayıyı double.Parse ile oku:", code: 'double s1 = double.Parse(txtSayi1.Text); double s2 = double.Parse(txtSayi2.Text);' },
+      { inst: "Farkı etikete yazdır:", code: 'lblSonuc.Text = (s1 - s2).ToString();' }
+    ]
+  },
+  { id: "e3", group: "📝 3. 25 Sınav Uygulaması (1–10)", title: "3. İki Sayıyı Çarpma", hasLearn: false, wfTitle: "İki Sayıyı Çarpma", type: "two_num", op: "mul",
+    explain: "Çarpma (*) operatörü ile iki sayıyı çarpalım.",
+    steps: [
+      { inst: "İki sayıyı int.Parse ile oku:", code: 'int s1 = int.Parse(txtSayi1.Text); int s2 = int.Parse(txtSayi2.Text);' },
+      { inst: "Çarpımı Label'a yaz:", code: 'lblSonuc.Text = (s1 * s2).ToString();' }
+    ]
+  },
+  { id: "e4", group: "📝 3. 25 Sınav Uygulaması (1–10)", title: "4. İki Sayıyı Bölme", hasLearn: false, wfTitle: "İki Sayıyı Bölme", type: "two_num", op: "div",
+    explain: "Bölme küsuratlı çıkabileceği için double kullanırız ve bölen 0 mı diye kontrol ederiz.",
+    steps: [
+      { inst: "İki sayıyı double'a çevir:", code: 'double s1 = Convert.ToDouble(txtSayi1.Text); double s2 = Convert.ToDouble(txtSayi2.Text);' },
+      { inst: "s2 == 0 ise uyar, değilse böl:", code: 'if (s2 == 0) { MessageBox.Show("0a bölünemez!"); } else { lblSonuc.Text = (s1 / s2).ToString(); }' }
+    ]
+  },
+  { id: "e5", group: "📝 3. 25 Sınav Uygulaması (1–10)", title: "5. Hesap Makinesi", hasLearn: false, wfTitle: "Dört İşlem Hesap Makinesi", type: "calc",
+    explain: "ComboBox'tan seçilen +, -, *, / sembolüne göre switch-case ile işlem yapalım.",
+    steps: [
+      { inst: "Sayıları ve işlem sembolünü al:", code: 'double s1 = double.Parse(txtSayi1.Text); double s2 = double.Parse(txtSayi2.Text); string op = cmbIslem.Text;' },
+      { inst: "switch ile 4 işlemi yaz:", code: 'switch (op) { case "+": lblSonuc.Text = (s1 + s2).ToString(); break; case "-": lblSonuc.Text = (s1 - s2).ToString(); break; case "*": lblSonuc.Text = (s1 * s2).ToString(); break; case "/": lblSonuc.Text = (s1 / s2).ToString(); break; }' }
+    ]
+  },
+  { id: "e6", group: "📝 3. 25 Sınav Uygulaması (1–10)", title: "6. Tek - Çift Sayı Bulma", hasLearn: false, wfTitle: "Tek - Çift Kontrolü", type: "one_num", op: "evenodd",
+    explain: "sayi % 2 == 0 ise Çift, değilse Tek yazdırılır.",
+    steps: [
+      { inst: "Sayıyı int'e çevir:", code: 'int sayi = Convert.ToInt32(txtSayi.Text);' },
+      { inst: "Mod (%) ile tek/çift kontrolü yap:", code: 'if (sayi % 2 == 0) { lblSonuc.Text = "Çift Sayı"; } else { lblSonuc.Text = "Tek Sayı"; }' }
+    ]
+  },
+  { id: "e7", group: "📝 3. 25 Sınav Uygulaması (1–10)", title: "7. Pozitif - Negatif Sayı Bulma", hasLearn: false, wfTitle: "İşaret Bulucu", type: "one_num", op: "sign",
+    explain: "Sayı > 0 Pozitif, < 0 Negatif, aksi halde Sıfır yazdırırız.",
+    steps: [
+      { inst: "Sayıyı oku:", code: 'double s = double.Parse(txtSayi.Text);' },
+      { inst: "3 durumu if - else if - else ile yaz:", code: 'if (s > 0) { lblSonuc.Text = "Pozitif"; } else if (s < 0) { lblSonuc.Text = "Negatif"; } else { lblSonuc.Text = "Sıfır"; }' }
+    ]
+  },
+  { id: "e8", group: "📝 3. 25 Sınav Uygulaması (1–10)", title: "8. Büyük - Küçük Sayı Bulma", hasLearn: false, wfTitle: "Sayı Karşılaştırma", type: "two_num", op: "cmp",
+    explain: "İki sayıyı karşılaştırıp hangisinin büyük olduğunu bulalım.",
+    steps: [
+      { inst: "İki sayıyı int'e çevir:", code: 'int s1 = int.Parse(txtSayi1.Text); int s2 = int.Parse(txtSayi2.Text);' },
+      { inst: "Büyüklük ve eşitlik kontrolünü yaz:", code: 'if (s1 > s2) { lblSonuc.Text = s1 + " büyüktür"; } else if (s2 > s1) { lblSonuc.Text = s2 + " büyüktür"; } else { lblSonuc.Text = "Eşittirler"; }' }
+    ]
+  },
+  { id: "e9", group: "📝 3. 25 Sınav Uygulaması (1–10)", title: "9. Sayının Faktöriyelini Hesaplama", hasLearn: false, wfTitle: "Faktöriyel Hesaplama", type: "one_num", op: "fact",
+    explain: "Çarpma etkisiz elemanı 1'dir! for döngüsü ile 1'den n'e kadar çarparız.",
+    steps: [
+      { inst: "Sayıyı oku ve f = 1 başlat:", code: 'int n = int.Parse(txtSayi.Text); long f = 1;' },
+      { inst: "for döngüsüyle çarpıp yazdır:", code: 'for (int i = 1; i <= n; i++) { f *= i; } lblSonuc.Text = f.ToString();' }
+    ]
+  },
+  { id: "e10", group: "📝 3. 25 Sınav Uygulaması (1–10)", title: "10. Asal Sayı Kontrolü", hasLearn: false, wfTitle: "Asal Sayı Kontrolü", type: "one_num", op: "prime",
+    explain: "2'den n-1'e kadar herhangi bir sayıya tam bölünürse asal değildir!",
+    steps: [
+      { inst: "Sayıyı oku ve asal = true yap:", code: 'int n = int.Parse(txtSayi.Text); bool asal = true;' },
+      { inst: "Bölen kontrolünü yaz:", code: 'if (n < 2) asal = false; for (int i = 2; i < n; i++) { if (n % i == 0) asal = false; } lblSonuc.Text = asal ? "Asal Sayıdır" : "Asal Değildir";' }
+    ]
+  },
+  { id: "e11", group: "📝 3. 25 Sınav Uygulaması (11–20)", title: "11. Not Ortalaması Hesaplama", hasLearn: false, wfTitle: "Vize - Final Ortalama", type: "two_num", op: "avg",
+    explain: "Vizenin %40'ı ile Finalin %60'ını toplayalım.",
+    steps: [
+      { inst: "Vize ve Finali oku:", code: 'double vize = double.Parse(txtSayi1.Text); double final = double.Parse(txtSayi2.Text);' },
+      { inst: "Ortalamayı hesaplayıp yazdır:", code: 'double ort = (vize * 0.4) + (final * 0.6); lblSonuc.Text = "Ortalama: " + ort.ToString();' }
+    ]
+  },
+  { id: "e12", group: "📝 3. 25 Sınav Uygulaması (11–20)", title: "12. Geçti - Kaldı Uygulaması", hasLearn: false, wfTitle: "Geçti - Kaldı Kararı", type: "one_num", op: "pass",
+    explain: "Ternary (?:) operatörü ile tek satırda Geçti/Kaldı yazalım.",
+    steps: [
+      { inst: "Ortalamayı oku:", code: 'double ort = double.Parse(txtSayi.Text);' },
+      { inst: "?: operatörüyle karar ver:", code: 'lblSonuc.Text = (ort >= 50) ? "GEÇTİ" : "KALDI";' }
+    ]
+  },
+  { id: "e13", group: "📝 3. 25 Sınav Uygulaması (11–20)", title: "13. KDV Hesaplama", hasLearn: false, wfTitle: "KDV Hesaplayıcı (%20)", type: "one_num", op: "kdv",
+    explain: "Sabit const %20 KDV oranını ekleyip para formatında (C2) yazalım.",
+    steps: [
+      { inst: "const kdv ve fiyatı tanımla:", code: 'const double kdv = 0.20; double fiyat = double.Parse(txtSayi.Text);' },
+      { inst: "KDV'li fiyatı C2 formatında yaz:", code: 'double toplam = fiyat + (fiyat * kdv); lblSonuc.Text = String.Format("{0:C2}", toplam);' }
+    ]
+  },
+  { id: "e14", group: "📝 3. 25 Sınav Uygulaması (11–20)", title: "14. İndirim Hesaplama", hasLearn: false, wfTitle: "İndirim Hesaplayıcı", type: "two_num", op: "disc",
+    explain: "Fiyattan indirim yüzdesini düşelim.",
+    steps: [
+      { inst: "Fiyat ve indirim yüzdesini oku:", code: 'double fiyat = double.Parse(txtSayi1.Text); double oran = double.Parse(txtSayi2.Text);' },
+      { inst: "Yeni fiyatı hesaplayıp yaz:", code: 'double son = fiyat - (fiyat * oran / 100); lblSonuc.Text = "İndirimli: " + son.ToString();' }
+    ]
+  },
+  { id: "e15", group: "📝 3. 25 Sınav Uygulaması (11–20)", title: "15. Yaş Hesaplama", hasLearn: false, wfTitle: "Yaş Hesaplayıcı", type: "one_num", op: "age",
+    explain: "DateTime.Now.Year ile doğum yılının farkını alalım.",
+    steps: [
+      { inst: "Doğum yılını int'e çevir:", code: 'int dogumYil = int.Parse(txtSayi.Text);' },
+      { inst: "Yaşı hesaplayıp Label'a yaz:", code: 'int yas = DateTime.Now.Year - dogumYil; lblSonuc.Text = "Yaşınız: " + yas;' }
+    ]
+  },
+  { id: "e16", group: "📝 3. 25 Sınav Uygulaması (11–20)", title: "16. Kullanıcı Giriş Ekranı", hasLearn: false, wfTitle: "Login Ekranı", type: "login",
+    explain: "Kullanıcı adı VE (&&) şifre kontrolü yapalım.",
+    steps: [
+      { inst: "Kutulardan kullanıcı adı ve şifreyi al:", code: 'string k = txtKullanici.Text; string s = txtSifre.Text;' },
+      { inst: "&& ile admin ve 1234 kontrolü yap:", code: 'if (k == "admin" && s == "1234") { MessageBox.Show("Giriş Başarılı!"); } else { MessageBox.Show("Hatalı Giriş!"); }' }
+    ]
+  },
+  { id: "e17", group: "📝 3. 25 Sınav Uygulaması (11–20)", title: "17. Şifre Kontrolü", hasLearn: false, wfTitle: "Şifre Uzunluk Kontrolü", type: "pwd_len",
+    explain: ".Length özelliği metnin karakter sayısını verir.",
+    steps: [
+      { inst: "Şifreyi oku:", code: 'string sifre = txtSifre.Text;' },
+      { inst: "En az 6 karakter mi kontrol et:", code: 'if (sifre.Length >= 6) { lblSonuc.Text = "Şifre Geçerli"; } else { lblSonuc.Text = "En az 6 karakter olmalı!"; }' }
+    ]
+  },
+  { id: "e18", group: "📝 3. 25 Sınav Uygulaması (11–20)", title: "18. ComboBox ile Seçim Yapma", hasLearn: false, wfTitle: "ComboBox Şehir Seçimi", type: "combo",
+    explain: "Açılır listedeki seçili değeri .Text ile alırız.",
+    steps: [
+      { inst: "ComboBox'tan seçili şehri oku:", code: 'string sehir = cmbSehir.Text;' },
+      { inst: "Label'a yazdır:", code: 'lblSonuc.Text = "Seçilen Şehir: " + sehir;' }
+    ]
+  },
+  { id: "e19", group: "📝 3. 25 Sınav Uygulaması (11–20)", title: "19. ListBox'a Eleman Ekleme ve Silme", hasLearn: false, wfTitle: "ListBox Yönetimi", type: "listbox",
+    explain: "Items.Add() ekler, Items.Remove(SelectedItem) seçileni siler.",
+    steps: [
+      { inst: "TextBox'taki elemanı ListBox'a ekle:", code: 'listBox1.Items.Add(txtEleman.Text);' },
+      { inst: "Seçili elemanı silme kodunu yaz:", code: 'listBox1.Items.Remove(listBox1.SelectedItem);' }
+    ]
+  },
+  { id: "e20", group: "📝 3. 25 Sınav Uygulaması (11–20)", title: "20. CheckBox ile Seçenek Belirleme", hasLearn: false, wfTitle: "CheckBox Ekstra Seçimi", type: "checkbox",
+    explain: "CheckBox işaretli mi anlamak için .Checked özelliğine bakarız.",
+    steps: [
+      { inst: "Başlangıç tutarını 100 yap:", code: 'int tutar = 100;' },
+      { inst: "CheckBox işaretliyse 25 ekle ve yaz:", code: 'if (chkPeynir.Checked) { tutar += 25; } lblSonuc.Text = "Toplam: " + tutar + " TL";' }
+    ]
+  },
+  { id: "e21", group: "📝 3. 25 Sınav Uygulaması (21–25)", title: "21. RadioButton ile Seçim Yapma", hasLearn: false, wfTitle: "RadioButton Ödeme Seçimi", type: "radio",
+    explain: "RadioButton'da yalnızca tek seçenek seçilebilir (.Checked).",
+    steps: [
+      { inst: "rbNakit.Checked kontrolünü yaz:", code: 'if (rbNakit.Checked) { lblSonuc.Text = "Ödeme: Nakit"; } else { lblSonuc.Text = "Ödeme: Kredi Kartı"; }' }
+    ]
+  },
+  { id: "e22", group: "📝 3. 25 Sınav Uygulaması (21–25)", title: "22. Çarpım Tablosu", hasLearn: false, wfTitle: "Çarpım Tablosu", type: "multable",
+    explain: "for döngüsüyle 1'den 10'a kadar çarpıp ListBox'a ekleyeceğiz.",
+    steps: [
+      { inst: "Sayıyı oku ve listeyi temizle:", code: 'int s = int.Parse(txtSayi.Text); lstTablo.Items.Clear();' },
+      { inst: "1'den 10'a döngüyle ekle:", code: 'for (int i = 1; i <= 10; i++) { lstTablo.Items.Add(s + " x " + i + " = " + (s * i)); }' }
+    ]
+  },
+  { id: "e23", group: "📝 3. 25 Sınav Uygulaması (21–25)", title: "23. Döngü ile Sayıların Toplamı", hasLearn: false, wfTitle: "1'den N'e Toplam", type: "one_num", op: "sumN",
+    explain: "Toplamada başlangıç etkisiz elemanı 0'dır!",
+    steps: [
+      { inst: "N sayısını oku ve toplam = 0 başlat:", code: 'int n = int.Parse(txtSayi.Text); int toplam = 0;' },
+      { inst: "for döngüsüyle toplayıp yazdır:", code: 'for (int i = 1; i <= n; i++) { toplam += i; } lblSonuc.Text = "Toplam: " + toplam;' }
+    ]
+  },
+  { id: "e24", group: "📝 3. 25 Sınav Uygulaması (21–25)", title: "24. En Büyük Sayıyı Bulma", hasLearn: false, wfTitle: "3 Sayıdan En Büyüğü", type: "three_num",
+    explain: "İlk sayıyı en büyük kabul edip diğer ikisiyle kıyaslayalım.",
+    steps: [
+      { inst: "3 sayıyı oku ve max = a yap:", code: 'int a = int.Parse(txt1.Text); int b = int.Parse(txt2.Text); int c = int.Parse(txt3.Text); int max = a;' },
+      { inst: "b ve c ile kıyaslayıp yazdır:", code: 'if (b > max) max = b; if (c > max) max = c; lblSonuc.Text = "En Büyük: " + max;' }
+    ]
+  },
+  { id: "e25", group: "📝 3. 25 Sınav Uygulaması (21–25)", title: "25. Öğrenci Kayıt Uygulaması", hasLearn: false, wfTitle: "Öğrenci Kayıt Sistemi", type: "student",
+    explain: "No, Ad ve Bölüm bilgilerini birleştirip ListBox'a kaydedelim!",
+    steps: [
+      { inst: "Bilgileri string değişkenlere al:", code: 'string ad = txtAd.Text; string no = txtNo.Text; string bolum = cmbBolum.Text;' },
+      { inst: "Birleştirip ListBox'a ekle:", code: 'lstOgrenciler.Items.Add(no + " - " + ad + " (" + bolum + ")");' }
+    ]
+  }
+];
+
+// =========================================================================
+// PART 4: 20-QUESTION EXAM ARENA (FROM PDF CHAPTER 7)
+// =========================================================================
+const EXAM_QS = [
+  { q: "1. int a, b; b = 90; a = b++; if (a < 67) { a += 90; } else { if (a == 90) lbl.Text = a.ToString(); } — Ekranda ne yazar?", opts: ["90", "91", "180"], ans: 0, exp: "a = b++ işleminde ++ sağda olduğu için önce b'nin eski değeri (90) a'ya atanır! a < 67 yanlış olduğu için else içindeki a == 90 çalışır ve 90 yazar." },
+  { q: "2. int a=78; byte b=5; sbyte c=-49; if (a < b && b == 5) lbl.Text=a; else { switch (c % 7 == 0 || b == 10) { case true: lbl.Text=b; break; case false: lbl.Text=c; break; } }", opts: ["78", "5", "-49"], ans: 1, exp: "78 < 5 yanlış olduğu için else'e girer. -49 % 7 == 0 doğru (true) olduğu için || operatörü true üretir ve b (5) yazılır." },
+  { q: "3. if (txtAd.Text == \"Mücahit\") MessageBox.Show(\"Furkan\"); MessageBox.Show(\"Ardoğan\"); — Kutuya \"Ali\" yazılırsa ne çıkar?", opts: ["Hiçbir şey çıkmaz", "Sadece Furkan", "Sadece Ardoğan"], ans: 2, exp: "Süslü parantez { } olmadığı için if'e yalnızca ilk satır dahildir. 2. satır (Ardoğan) her zaman çalışır!" },
+  { q: "4. int s1 = 15, s2 = 25; s1 += s2; s2 += s1; sonunda s1 ve s2 kaç olur?", opts: ["s1=40, s2=40", "s1=40, s2=65", "s1=15, s2=40"], ans: 1, exp: "İlk satırda s1 = 15 + 25 = 40 olur. İkinci satırda s2, s1'in yeni değeriyle toplanır: 25 + 40 = 65!" },
+  { q: "5. int a = 90; int b = (a == 89) ? ++a : --a; sonunda b kaçtır?", opts: ["89", "90", "91"], ans: 0, exp: "90 == 89 yanlış (false) olduğu için ':' sonrasındaki --a çalışır ve b = 89 olur." },
+  { q: "6. lbl.Text = \"Sonuç: \" + 12 + 13; çıktısı nedir?", opts: ["Sonuç: 25", "Sonuç: 1213", "Hata verir"], ans: 1, exp: "Parantez olmadığı için soldan sağa metin birleştirme yapar: 'Sonuç: 1213'!" },
+  { q: "7. String.Format(\"{0:D5} | {1:X}\", 546, 15) çıktısı nedir?", opts: ["00546 | F", "54600 | 15", "00546 | E"], ans: 0, exp: "D5 soluna sıfır ekleyerek 5 basamağa tamamlar (00546). 16'lık sistemde 15 = F'dir." },
+  { q: "8. string s = \"123\"; int x = (int)s; kodu ne hatası verir?", opts: ["OverflowException", "FormatException", "Derleme (Syntax) Hatası"], ans: 2, exp: "string ile int arasında kapsama bağı yoktur; (int) cast string üzerinde derleme hatası verir." },
+  { q: "9. int a = 457; byte b = byte.Parse(a.ToString()); çalıştırılırsa ne hatası verir?", opts: ["OverflowException", "FormatException", "Hata vermez"], ans: 0, exp: "457 tam sayıdır ama byte sınırını (0..255) aştığı için OverflowException verir." },
+  { q: "10. int kalan = 7 % 10; ve bool d = Convert.ToBoolean(-3); sonuçları nedir?", opts: ["0 ve false", "7 ve true", "7 ve false"], ans: 1, exp: "7'nin içinde 10 sıfır kere vardır, kalan 7'dir! 0 dışındaki tüm sayılar (-3 dahil) bool'a çevrilince true olur." },
+  { q: "11. Hangisi geçerli değişken adıdır?", opts: ["int 1numara = 10;", "string ad-soyad = \"Ali\";", "short _sayac = 25;"], ans: 2, exp: "Alt tire (_) ilk karakter olabilir; rakamla başlayamaz ve tire (-) içeremez." },
+  { q: "12. Hangisi tek satırda çoklu tanımlamada HATALIDIR?", opts: ["int a, b, c = 10;", "byte yas, int yil;", "char k; string metin;"], ans: 1, exp: "Farklı tipler virgülle ayrılamaz; araya noktalı virgül (;) konmalıdır." },
+  { q: "13. short, int, long, float tiplerinin .NET (CTS) karşılıkları hangisidir?", opts: ["Int16 - Int32 - Int64 - Single", "Int8 - Int16 - Int32 - Double", "UInt16 - UInt32 - UInt64 - Decimal"], ans: 0, exp: "short=Int16, int=Int32, long=Int64, float=Single." },
+  { q: "14. Hangisi negatif sayı ALAMAZ (Unsigned)?", opts: ["sbyte", "short", "byte"], ans: 2, exp: "byte 0..255 arası değer alır, işaretsizdir." },
+  { q: "15. ((true && false) || (true && true)) sonucu nedir?", opts: ["true", "false", "0"], ans: 0, exp: "false || true -> true üretir." },
+  { q: "16. Parse ile Convert arasındaki temel fark nedir?", opts: ["Parse sadece negatif çevirir", "Parse yalnızca string parametre alır; Convert her tipi alır", "Convert string çeviremez"], ans: 1, exp: "Parse metotları sadece string tipinde tek parametre kabul eder." },
+  { q: "17. Çift tırnak yazdırmak ve alt satıra geçmek için hangi kaçış karakterleri kullanılır?", opts: ["\\' ve \\t", "\\\" ve \\n", "\\\\ ve \\a"], ans: 1, exp: "\\\" çift tırnak yazar, \\n yeni satıra geçirir." },
+  { q: "18. double pi = 3.99; int tam = (int)pi; sonunda tam kaçtır?", opts: ["4", "3.99", "3"], ans: 2, exp: "(int) cast yuvarlama yapmaz, virgülden sonrasını doğrudan keser -> 3." },
+  { q: "19. switch-case hakkında hangisi YANLIŞTIR?", opts: ["Her case break; ile bitmelidir", "Hiçbir case tutmazsa default çalışır", "default yanına şart yazmak zorunludur"], ans: 2, exp: "default: yanına asla şart yazılmaz!" },
+  { q: "20. Adım adım çarpmada (sonuc *= sayi;) başlangıç değeri kaç olmalıdır?", opts: ["0", "1", "-1"], ans: 1, exp: "Çarpmada etkisiz eleman 1'dir; 0 verilirse sonucu yutar!" }
+];
+
+// =========================================================================
+// STATE & NAVIGATION ENGINE
+// =========================================================================
+let state = JSON.parse(localStorage.getItem("wf_academy_v2") || "null") || {
+  xp: 0, streak: 0, done: [], currentId: "m0", mode: "learn"
+};
+let stepIdx = 0;
+let unlocked = false;
+
+function save() { localStorage.setItem("wf_academy_v2", JSON.stringify(state)); }
+function getRank(xp) {
+  if (xp >= 1500) return "🏆 WinForms Şampiyonu";
+  if (xp >= 800) return "⚡ Kıdemli Geliştirici";
+  if (xp >= 350) return "🛠️ Form Ustası";
+  if (xp >= 100) return "📘 Kod Öğrencisi";
+  return "🌱 Çaylak";
+}
+
+function updateHud() {
+  document.getElementById("hudXp").textContent = state.xp;
+  document.getElementById("hudStreak").textContent = state.streak;
+  document.getElementById("hudDone").textContent = `${state.done.length} / ${MODULES.length}`;
+  document.getElementById("hudRank").textContent = getRank(state.xp);
+}
+
+function renderNav() {
+  const nav = document.getElementById("navScroll");
+  nav.innerHTML = "";
+  let grp = "";
+  MODULES.forEach(m => {
+    if (m.group !== grp) {
+      const g = document.createElement("div");
+      g.className = "nav-group";
+      g.textContent = m.group;
+      nav.appendChild(g);
+      grp = m.group;
+    }
+    const b = document.createElement("button");
+    const isDone = state.done.includes(m.id);
+    b.className = "nav-btn" + (m.id === state.currentId ? " active" : "") + (isDone ? " done" : "");
+    b.innerHTML = `<span>${m.title}</span><span class="nav-badge">${isDone ? "✓" : "○"}</span>`;
+    b.onclick = () => selectModule(m.id);
+    nav.appendChild(b);
+  });
+
+  // Exam Arena button
+  const eg = document.createElement("div");
+  eg.className = "nav-group";
+  eg.textContent = "🎓 4. Büyük Sınav Kampı";
+  nav.appendChild(eg);
+
+  const eb = document.createElement("button");
+  eb.className = "nav-btn" + (state.currentId === "exam" ? " active" : "");
+  eb.innerHTML = `<span>20 Soruluk Çözümlü Sınav</span><span class="nav-badge">Quiz</span>`;
+  eb.onclick = () => selectModule("exam");
+  nav.appendChild(eb);
+}
+
+function selectModule(id) {
+  state.currentId = id;
+  stepIdx = 0;
+  unlocked = state.done.includes(id);
+  if (id === "exam") {
+    state.mode = "exam";
+  } else {
+    const m = MODULES.find(x => x.id === id);
+    state.mode = m.hasLearn ? "learn" : "practice";
+  }
+  save();
+  renderNav();
+  renderStage();
+}
+
+function switchMode(mode) {
+  state.mode = mode;
+  save();
+  renderStage();
+}
+
+function renderStage() {
+  const learnV = document.getElementById("learnView");
+  const pracV = document.getElementById("practiceView");
+  const examV = document.getElementById("examView");
+  const tabBtns = document.getElementById("tabButtons");
+
+  learnV.style.display = "none";
+  pracV.classList.remove("active");
+  examV.classList.remove("active");
+
+  if (state.currentId === "exam") {
+    document.getElementById("stageHeaderTitle").textContent = "🎓 20 Soruluk Büyük Sınav Kampı (PDF Bölüm 7)";
+    tabBtns.style.display = "none";
+    examV.classList.add("active");
+    renderExam();
+    return;
+  }
+
+  const m = MODULES.find(x => x.id === state.currentId) || MODULES[0];
+  document.getElementById("stageHeaderTitle").textContent = m.title;
+  tabBtns.style.display = m.hasLearn ? "flex" : "none";
+
+  document.getElementById("btnTabLearn").classList.toggle("active", state.mode === "learn");
+  document.getElementById("btnTabPractice").classList.toggle("active", state.mode === "practice");
+
+  if (state.mode === "learn" && m.hasLearn) {
+    learnV.style.display = "block";
+    learnV.innerHTML = m.learnHtml + `
+      <div style="margin-top:22px; display:flex; justify-content:flex-end;">
+        <button class="btn btn-green" onclick="switchMode('practice')">⌨️ Anladım! Şimdi Kodlamaya ve Form Uygulamasına Geç →</button>
+      </div>`;
+  } else {
+    pracV.classList.add("active");
+    renderPractice(m);
+  }
+}
+
+function answerMini(btn, isOk) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
+  if (isOk) {
+    btn.classList.add("correct");
+    state.xp += 15;
+    save(); updateHud();
+  } else {
+    btn.classList.add("wrong");
+  }
+}
+
+function renderPractice(m) {
+  document.getElementById("pBadge").textContent = m.group;
+  document.getElementById("pTitle").textContent = m.title;
+  document.getElementById("pExplain").textContent = m.explain;
+  document.getElementById("pFeedback").className = "fb-bar";
+  document.getElementById("wfMsg").classList.remove("show");
+  document.getElementById("dbCard").style.display = "none";
+
+  const dl = document.getElementById("pDoneLines");
+  dl.innerHTML = "";
+  const cnt = unlocked ? m.steps.length : stepIdx;
+  if (cnt === 0) {
+    dl.innerHTML = '<div style="color:#64748b; font-style:italic;">// İlk adımı yazarak başla...</div>';
+  } else {
+    for (let i = 0; i < cnt; i++) {
+      const r = document.createElement("div");
+      r.className = "code-row";
+      r.innerHTML = `<span class="ln">${i+1}</span>${esc(m.steps[i].code)} <span style="color:#4ade80;">✓</span>`;
+      dl.appendChild(r);
+    }
+  }
+
+  const inp = document.getElementById("pInput");
+  if (unlocked || stepIdx >= m.steps.length) {
+    document.getElementById("pStepCount").textContent = `Tamamlandı (${m.steps.length}/${m.steps.length})`;
+    document.getElementById("pStepLbl").textContent = "🎉 Tebrikler! Kodlar Hazır!";
+    document.getElementById("pStepInst").textContent = "Sağdaki Canlı Windows Form artık aktif! Değerleri girip butona basarak test et!";
+    document.getElementById("pTargetCode").textContent = "// Sağdaki Form'da test et!";
+    inp.value = ""; inp.disabled = true;
+    document.getElementById("pLockText").innerHTML = "🟢 Form Aktif — Sağda Çalıştır!";
+    document.getElementById("pLockText").style.color = "#4ade80";
+  } else {
+    const st = m.steps[stepIdx];
+    document.getElementById("pStepCount").textContent = `Adım ${stepIdx+1} / ${m.steps.length}`;
+    document.getElementById("pStepLbl").textContent = `Adım ${stepIdx+1} — Şunu Yaz:`;
+    document.getElementById("pStepInst").textContent = st.inst;
+    document.getElementById("pTargetCode").textContent = st.code;
+    inp.disabled = false; inp.value = ""; inp.focus();
+    document.getElementById("pLockText").innerHTML = "🔒 Tüm adımları yazarak Form'u aç!";
+    document.getElementById("pLockText").style.color = "#fbbf24";
+  }
+
+  renderSim(m);
+}
+
+function norm(s) { return s.trim().replace(/\s+/g," ").replace(/\s*([();{}.,=+\-*/%<>!&|?:])\s*/g,"$1"); }
+
+function checkPracticeStep() {
+  const m = MODULES.find(x => x.id === state.currentId);
+  if (!m || unlocked || stepIdx >= m.steps.length) return;
+  const val = document.getElementById("pInput").value;
+  const target = m.steps[stepIdx].code;
+  const fb = document.getElementById("pFeedback");
+
+  if (!val.trim()) {
+    fb.className = "fb-bar err"; fb.textContent = "⚠️ Kutu boş! Yukarıdaki yeşil kodu yaz veya 'Otomatik Yaz' butonuna bas."; return;
+  }
+  if (target.endsWith(";") && !val.trim().endsWith(";") && !val.trim().endsWith("}")) {
+    fb.className = "fb-bar err"; fb.textContent = "💡 İpucu: Satır sonuna noktalı virgül (;) eklemeyi unutma!"; return;
+  }
+  if (norm(val) === norm(target)) {
+    state.xp += 20; state.streak += 1; stepIdx++;
+    fb.className = "fb-bar ok"; fb.textContent = "✅ Doğru! +20 XP kazandın!";
+    if (stepIdx >= m.steps.length) {
+      unlocked = true;
+      if (!state.done.includes(m.id)) { state.done.push(m.id); state.xp += 50; }
+    }
+    save(); updateHud(); renderNav(); renderPractice(m);
+  } else {
+    state.streak = 0; save(); updateHud();
+    fb.className = "fb-bar err"; fb.textContent = "❌ Küçük bir yazım farkı var; yukarıdaki yeşil kodla karşılaştır.";
+  }
+}
+
+function autoFill() {
+  const m = MODULES.find(x => x.id === state.currentId);
+  if (!m || unlocked || stepIdx >= m.steps.length) return;
+  document.getElementById("pInput").value = m.steps[stepIdx].code;
+  document.getElementById("pInput").focus();
+}
+
+document.getElementById("pInput").addEventListener("keydown", e => { if (e.key === "Enter") checkPracticeStep(); });
+
+// =========================================================================
+// LIVE WINFORMS SIMULATOR
+// =========================================================================
+function buildTargetBody(m) {
+  if (m.type === "m0_intro") return `<div class="wf-field"><label>Adınız (txtAd):</label><input disabled value="Talha"></div><button class="wf-btn" disabled>Çalıştır</button><div class="wf-out">Merhaba Talha</div>`;
+  if (m.type === "m1_const") return `<div class="wf-field"><label>Yarıçap (txtYaricap):</label><input disabled value="5"></div><button class="wf-btn" disabled>Alan Hesapla</button><div class="wf-out">Alan: 78.50</div>`;
+  if (m.type === "m2_format") return `<div class="wf-field"><label>Fiş No &amp; Tutar:</label><input disabled value="45  |  1250.5 TL"></div><button class="wf-btn" disabled>Formatla</button><div class="wf-out">Fiş: 00045 (Hex: 002D)\nTutar: 1250.50 ₺</div>`;
+  if (m.type === "m3_date") return `<div class="wf-field"><label>Doğum Tarihi (txtTarih):</label><input disabled value="2005-05-15"></div><button class="wf-btn" disabled>Gün Hesapla</button><div class="wf-out">7889 gündür dünyadasınız!</div>`;
+  if (m.type === "m4_ops") return `<div class="wf-field"><label>Sayı (txtSayi):</label><input disabled value="123"></div><button class="wf-btn" disabled>Çalıştır</button><div class="wf-out">a=123, b=125, Son s=125</div>`;
+  if (m.type === "m5_dec") return `<div class="wf-field"><label>Sayı (txtSayi):</label><input disabled value="123"></div><button class="wf-btn" disabled>Kontrol Et</button><div class="wf-out">Tek Sayı</div>`;
+  if (m.type === "register") return `<div class="wf-field"><label>İsim / E-Posta / Yaş:</label><input disabled value="TALHA TEMEL | ilerican121@gmail.com | 21"></div><button class="wf-btn" disabled>Kaydet ve Giriş Yap</button><div class="wf-out" style="background:#dcfce7;">TALHA TEMEL veritabanına kaydedildi ve içeri alındı!</div>`;
+  if (m.type === "traffic") return `<div class="traffic-box"><div class="bulb red"></div><div class="bulb yellow"></div><div class="bulb green on"></div></div><div class="wf-out">GEÇ! (Yeşil Işık)</div>`;
+  if (m.type === "rps") return `<div class="rps-grid"><button class="rps-btn" disabled>🪨 Taş</button><button class="rps-btn" disabled>📄 Kağıt</button><button class="rps-btn" disabled>✂️ Makas</button></div><div class="wf-out">Sen: 🪨 Taş | PC: ✂️ Makas -> 🎉 Kazandın!</div>`;
+  if (m.type === "calc") return `<div class="wf-field"><label>48  /  6</label></div><button class="wf-btn" disabled>Hesapla</button><div class="wf-out">8.00</div>`;
+  if (m.type === "two_num") return `<div class="wf-field"><label>1. Sayı &amp; 2. Sayı:</label><input disabled value="60  |  20"></div><button class="wf-btn" disabled>Hesapla</button><div class="wf-out">Sonuç burada hesaplanır</div>`;
+  if (m.type === "one_num") return `<div class="wf-field"><label>Değer:</label><input disabled value="12"></div><button class="wf-btn" disabled>Çalıştır</button><div class="wf-out">Sonuç burada görünür</div>`;
+  if (m.type === "login") return `<div class="wf-field"><label>Kullanıcı &amp; Şifre:</label><input disabled value="admin | 1234"></div><button class="wf-btn" disabled>Giriş Yap</button><div class="wf-out">Hoş geldin admin!</div>`;
+  if (m.type === "pwd_len") return `<div class="wf-field"><label>Şifre:</label><input disabled value="123456"></div><button class="wf-btn" disabled>Kontrol Et</button><div class="wf-out">Şifre Geçerli</div>`;
+  if (m.type === "combo") return `<div class="wf-field"><label>Şehir:</label><input disabled value="İstanbul ▼"></div><button class="wf-btn" disabled>Göster</button><div class="wf-out">Seçilen Şehir: İstanbul</div>`;
+  if (m.type === "listbox") return `<div class="wf-field"><label>ListBox Yönetimi:</label><input disabled value="Kalem"></div><div class="wf-out">Defter\nSilgi\nKalem</div>`;
+  if (m.type === "checkbox") return `<div><b>Menü: 100 TL</b> | ☑ Ekstra Peynir (+25 TL)</div><div class="wf-out">Toplam: 125 TL</div>`;
+  if (m.type === "radio") return `<div>🔘 Nakit  |  ⚪ Kredi Kartı</div><div class="wf-out">Ödeme: Nakit</div>`;
+  if (m.type === "multable") return `<div class="wf-field"><label>Sayı: 7</label></div><div class="wf-out">7 x 1 = 7\n7 x 2 = 14 ...</div>`;
+  if (m.type === "three_num") return `<div class="wf-field"><label>14  |  92  |  45</label></div><div class="wf-out">En Büyük: 92</div>`;
+  if (m.type === "student") return `<div class="wf-field"><label>1042 - Talha Temel (Bilgisayar Prog.)</label></div><div class="wf-out">Listeye Eklendi!</div>`;
+  return "";
+}
+
+function renderSim(m) {
+  // 1. TOP PREVIEW: TARGET APP
+  document.getElementById("wfTargetTitle").textContent = m.wfTitle;
+  document.getElementById("wfTargetBody").innerHTML = buildTargetBody(m);
+
+  // 2. BOTTOM LIVE FORM: BUILT FROM 0 AS USER WRITES CODE!
+  const builtCount = unlocked ? m.steps.length : stepIdx;
+  const pct = Math.round((builtCount / m.steps.length) * 100);
+  const sb = document.getElementById("simBadge");
+  sb.textContent = unlocked ? "🟢 %100 Hazır — Çalıştır!" : `🔨 %${pct} Oluşturuldu`;
+  sb.style.color = unlocked ? "#4ade80" : "#fbbf24";
+
+  const writtenCode = m.steps.slice(0, builtCount).map(s => s.code).join("\n");
+  const titleEl = document.getElementById("wfTitle");
+  const b = document.getElementById("wfBody");
+
+  // Default Form1 title unless this.Text was written (or finished)
+  if (writtenCode.includes("this.Text")) {
+    titleEl.textContent = m.wfTitle;
+  } else if (unlocked) {
+    titleEl.textContent = m.wfTitle;
+  } else {
+    titleEl.textContent = "Form1 (Boş Form)";
+  }
+
+  if (builtCount === 0) {
+    b.innerHTML = `<div class="empty-canvas wf-appear">
+      🧱 Form şu an bomboş!<br>
+      Soldan ilk C# kodunu yazdıkça kutular, butonlar ve sonuç etiketleri burada <b>0'dan canlı olarak oluşacak.</b>
+    </div>`;
+    return;
+  }
+
+  // Progressive UI building from written C# lines!
+  const d = unlocked ? "" : "disabled";
+  let htmlParts = [];
+
+  if (m.type === "m0_intro") {
+    if (writtenCode.includes("this.Text")) htmlParts.push(`<div class="logic-chip wf-appear">🏷️ Pencere başlığı "İlk Uygulamam" olarak ayarlandı</div>`);
+    if (writtenCode.includes("txtAd.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>Adınız (txtAd):</label><input id="s1" value="Talha"></div>`);
+    if (writtenCode.includes("lblMesaj.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Çalıştır (button1)</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblMesaj: ...</div>`);
+    }
+  } else if (m.type === "m1_const") {
+    if (writtenCode.includes("const double")) htmlParts.push(`<div class="logic-chip wf-appear">🔒 Sabit tanımlandı: const piSayisi = 3.14</div>`);
+    if (writtenCode.includes("txtYaricap.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>Yarıçap (txtYaricap):</label><input id="s1" value="5"></div>`);
+    if (writtenCode.includes("lblSonuc.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Alan Hesapla</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "m2_format") {
+    if (writtenCode.includes("txtNo.Text")) {
+      htmlParts.push(`<div class="wf-field wf-appear"><label>Fiş No (txtNo):</label><input id="s1" value="45"></div>`);
+      htmlParts.push(`<div class="wf-field wf-appear"><label>Tutar (txtTutar):</label><input id="s2" value="1250.5"></div>`);
+    }
+    if (writtenCode.includes("lblSonuc.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Formatla</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "m3_date") {
+    if (writtenCode.includes("txtTarih.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>Doğum Tarihi (txtTarih - YYYY-AA-GG):</label><input id="s1" value="2005-05-15"></div>`);
+    if (writtenCode.includes("TimeSpan")) htmlParts.push(`<div class="logic-chip wf-appear">📅 Tarih farkı (TimeSpan) motoru bağlandı</div>`);
+    if (writtenCode.includes("lblSonuc.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Gün Hesapla</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "m4_ops" || m.type === "m5_dec") {
+    if (writtenCode.includes("txtSayi.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>Sayı (txtSayi):</label><input id="s1" value="123"></div>`);
+    if (writtenCode.includes("lblSonuc.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Çalıştır</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "register") {
+    if (writtenCode.includes("isimsoyisim.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>İsim Soyisim (isimsoyisim.Text):</label><input id="sName" value="TALHA TEMEL"></div>`);
+    if (writtenCode.includes("eposta.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>E-Posta (eposta.Text):</label><input id="sMail" value="ilerican121@gmail.com"></div>`);
+    if (writtenCode.includes("yas.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>Yaş (yas.Text):</label><input id="sAge" value="21"></div>`);
+    if (writtenCode.includes("int x = 0")) htmlParts.push(`<div class="logic-chip wf-appear">🚩 Kontrol değişkeni oluşturuldu: int x = 0</div>`);
+    if (writtenCode.includes("yasSayi > 18")) htmlParts.push(`<div class="logic-chip wf-appear">🔀 18+ Yaş kontrolü &amp; MessageBox bağlandı</div>`);
+    if (writtenCode.includes("lblDurum.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Kaydet ve Giriş Yap</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblDurum: Bekleniyor...</div>`);
+    }
+  } else if (m.type === "traffic") {
+    if (writtenCode.includes("cmbRenk.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>Renk (cmbRenk):</label><select id="sCol"><option>Kırmızı</option><option>Sarı</option><option>Yeşil</option></select></div>`);
+    if (writtenCode.includes("switch (renk)")) {
+      htmlParts.push(`<div class="traffic-box wf-appear"><div class="bulb red" id="bR"></div><div class="bulb yellow" id="bY"></div><div class="bulb green" id="bG"></div></div>`);
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Işığı Yak</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblDurum: ...</div>`);
+    }
+  } else if (m.type === "rps") {
+    if (writtenCode.includes("Random rnd")) htmlParts.push(`<div class="logic-chip wf-appear">🎲 Random nesnesi oluşturuldu</div>`);
+    if (writtenCode.includes("rnd.Next")) htmlParts.push(`<div class="logic-chip wf-appear">🤖 Bilgisayar 1–3 arası rastgele hamle üretecek</div>`);
+    if (writtenCode.includes("secim == pc")) htmlParts.push(`<div class="logic-chip wf-appear">⚖️ Beraberlik kontrolü eklendi</div>`);
+    if (writtenCode.includes("secim == 1 && pc == 3")) {
+      htmlParts.push(`<div class="rps-grid wf-appear"><button class="rps-btn" ${d} onclick="playRps(1)">🪨 Taş</button><button class="rps-btn" ${d} onclick="playRps(2)">📄 Kağıt</button><button class="rps-btn" ${d} onclick="playRps(3)">✂️ Makas</button></div>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">Hamleni seç!</div>`);
+    }
+  } else if (m.type === "two_num") {
+    const l1 = m.op === "avg" ? "Vize (%40):" : (m.op === "disc" ? "Fiyat:" : "1. Sayı (txtSayi1):");
+    const l2 = m.op === "avg" ? "Final (%60):" : (m.op === "disc" ? "İndirim (%):" : "2. Sayı (txtSayi2):");
+    if (writtenCode.includes("txtSayi1.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>${l1}</label><input id="s1" value="60"></div>`);
+    if (writtenCode.includes("txtSayi2.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>${l2}</label><input id="s2" value="20"></div>`);
+    if (writtenCode.includes("lblSonuc.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Hesapla</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "calc") {
+    if (writtenCode.includes("txtSayi1.Text")) {
+      htmlParts.push(`<div class="wf-field wf-appear"><label>1. Sayı:</label><input id="s1" value="48"></div>`);
+      htmlParts.push(`<div class="wf-field wf-appear"><label>2. Sayı:</label><input id="s2" value="6"></div>`);
+      htmlParts.push(`<div class="wf-field wf-appear"><label>İşlem (cmbIslem):</label><select id="sOp"><option>+</option><option>-</option><option>*</option><option>/</option></select></div>`);
+    }
+    if (writtenCode.includes("switch (op)")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Hesapla</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "one_num") {
+    const def = m.op === "age" ? "2004" : (m.op === "fact" ? "5" : (m.op === "prime" ? "17" : "12"));
+    if (writtenCode.includes("txtSayi.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>Değer (txtSayi):</label><input id="s1" value="${def}"></div>`);
+    if (writtenCode.includes("lblSonuc.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Çalıştır</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "login") {
+    if (writtenCode.includes("txtKullanici.Text")) {
+      htmlParts.push(`<div class="wf-field wf-appear"><label>Kullanıcı (txtKullanici):</label><input id="s1" value="admin"></div>`);
+      htmlParts.push(`<div class="wf-field wf-appear"><label>Şifre (txtSifre):</label><input id="s2" value="1234"></div>`);
+    }
+    if (writtenCode.includes("MessageBox.Show")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Giriş Yap</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">Durum...</div>`);
+    }
+  } else if (m.type === "pwd_len") {
+    if (writtenCode.includes("txtSifre.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>Şifre (txtSifre):</label><input id="s1" value="12345"></div>`);
+    if (writtenCode.includes("lblSonuc.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Kontrol Et</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "combo") {
+    if (writtenCode.includes("cmbSehir.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>Şehir (cmbSehir):</label><select id="s1"><option>İstanbul</option><option>Ankara</option><option>İzmir</option></select></div>`);
+    if (writtenCode.includes("lblSonuc.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Göster</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "listbox") {
+    if (writtenCode.includes("Items.Add")) {
+      htmlParts.push(`<div class="wf-field wf-appear"><label>Eleman (txtEleman):</label><input id="s1" value="Kalem"></div>`);
+      htmlParts.push(`<select id="sList" size="4" style="width:100%;" class="wf-appear"><option>Defter</option><option>Silgi</option></select>`);
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="lAdd()">Ekle</button>`);
+    }
+    if (writtenCode.includes("Items.Remove")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" style="background:#dc2626;" ${d} onclick="lRem()">Seçileni Sil</button>`);
+    }
+  } else if (m.type === "checkbox") {
+    if (writtenCode.includes("int tutar")) htmlParts.push(`<div class="logic-chip wf-appear">💵 Başlangıç tutarı: 100 TL</div>`);
+    if (writtenCode.includes("chkPeynir.Checked")) {
+      htmlParts.push(`<label class="wf-appear"><input type="checkbox" id="sChk"> Ekstra Peynir (+25 TL)</label>`);
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Hesapla</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "radio") {
+    if (writtenCode.includes("rbNakit.Checked")) {
+      htmlParts.push(`<label class="wf-appear"><input type="radio" name="p" id="sR1" checked> Nakit</label><label class="wf-appear"><input type="radio" name="p"> Kredi Kartı</label>`);
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Onayla</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "multable") {
+    if (writtenCode.includes("txtSayi.Text")) htmlParts.push(`<div class="wf-field wf-appear"><label>Sayı (txtSayi):</label><input id="s1" value="7"></div>`);
+    if (writtenCode.includes("Items.Add")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Tablo Oluştur</button>`);
+      htmlParts.push(`<select id="sList" size="5" style="width:100%; font-family:monospace;" class="wf-appear"></select>`);
+    }
+  } else if (m.type === "three_num") {
+    if (writtenCode.includes("txt1.Text")) {
+      htmlParts.push(`<div class="wf-field wf-appear"><label>1. Sayı (txt1):</label><input id="s1" value="14"></div>`);
+      htmlParts.push(`<div class="wf-field wf-appear"><label>2. Sayı (txt2):</label><input id="s2" value="92"></div>`);
+      htmlParts.push(`<div class="wf-field wf-appear"><label>3. Sayı (txt3):</label><input id="s3" value="45"></div>`);
+    }
+    if (writtenCode.includes("lblSonuc.Text")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">En Büyüğü Bul</button>`);
+      htmlParts.push(`<div class="wf-out wf-appear" id="sOut">lblSonuc: ...</div>`);
+    }
+  } else if (m.type === "student") {
+    if (writtenCode.includes("txtAd.Text")) {
+      htmlParts.push(`<div class="wf-field wf-appear"><label>No (txtNo):</label><input id="s1" value="1042"></div>`);
+      htmlParts.push(`<div class="wf-field wf-appear"><label>Ad (txtAd):</label><input id="s2" value="Talha Temel"></div>`);
+      htmlParts.push(`<div class="wf-field wf-appear"><label>Bölüm (cmbBolum):</label><select id="s3"><option>Bilgisayar Prog.</option><option>Yazılım Müh.</option></select></div>`);
+    }
+    if (writtenCode.includes("lstOgrenciler")) {
+      htmlParts.push(`<button class="wf-btn wf-appear" ${d} onclick="runSim()">Kaydet</button>`);
+      htmlParts.push(`<select id="sList" size="3" style="width:100%;" class="wf-appear"></select>`);
+    }
+  }
+
+  b.innerHTML = htmlParts.join("");
+}
+
+function showMsg(t) {
+  document.getElementById("wfMsgText").textContent = t;
+  document.getElementById("wfMsg").classList.add("show");
+}
+
+function runSim() {
+  const m = MODULES.find(x => x.id === state.currentId);
+  const out = document.getElementById("sOut");
+  if (m.type === "m0_intro") {
+    const nm = document.getElementById("s1").value;
+    document.getElementById("wfTitle").textContent = "İlk Uygulamam";
+    out.textContent = "Merhaba " + nm;
+    showMsg("Hoş geldin " + nm);
+  } else if (m.type === "m1_const") {
+    const r = parseFloat(document.getElementById("s1").value) || 0;
+    out.textContent = "Alan: " + (3.14 * r * r).toFixed(2);
+  } else if (m.type === "m2_format") {
+    const no = parseInt(document.getElementById("s1").value, 10) || 0;
+    const tut = parseFloat(document.getElementById("s2").value) || 0;
+    out.textContent = `Fiş: ${String(no).padStart(5,"0")} (Hex: ${no.toString(16).toUpperCase().padStart(4,"0")})\nTutar: ${tut.toFixed(2)} ₺`;
+  } else if (m.type === "m3_date") {
+    const d1 = new Date(document.getElementById("s1").value);
+    const diff = Math.floor((Date.now() - d1.getTime()) / (1000*60*60*24));
+    out.textContent = (isNaN(diff) ? "Geçersiz tarih!" : diff + " gündür dünyadasınız!");
+  } else if (m.type === "m4_ops") {
+    let s = parseInt(document.getElementById("s1").value, 10) || 0;
+    const a = s++; const b = ++s;
+    out.textContent = `a=${a}, b=${b}, Son s=${s}`;
+  } else if (m.type === "m5_dec") {
+    const s = parseInt(document.getElementById("s1").value, 10) || 0;
+    out.textContent = (s % 2 === 0) ? "Çift Sayı" : "Tek Sayı";
+  } else if (m.type === "register") {
+    const isim = document.getElementById("sName").value;
+    const mail = document.getElementById("sMail").value;
+    const yas = parseInt(document.getElementById("sAge").value, 10);
+    let x = 0;
+    if (yas > 18) { showMsg("Giriş Başarılı"); x = 1; }
+    else { showMsg("Giriş Başarısız"); x = 0; }
+    if (x === 1) {
+      out.textContent = `${isim} veritabanına kaydedildi ve içeri alındı!`;
+      out.style.background = "#dcfce7";
+      document.getElementById("dbCard").style.display = "block";
+      const row = document.createElement("div"); row.className = "db-row";
+      row.textContent = `[KAYIT] ${isim} | ${mail} | Yaş: ${yas}`;
+      document.getElementById("dbRows").prepend(row);
+    } else {
+      out.textContent = "Erişim Reddedildi (x = 0). Kayıt yapılmadı!";
+      out.style.background = "#fee2e2";
+    }
+  } else if (m.type === "traffic") {
+    const c = document.getElementById("sCol").value;
+    document.getElementById("bR").classList.toggle("on", c === "Kırmızı");
+    document.getElementById("bY").classList.toggle("on", c === "Sarı");
+    document.getElementById("bG").classList.toggle("on", c === "Yeşil");
+    out.textContent = c === "Kırmızı" ? "DUR!" : (c === "Sarı" ? "HAZIRLAN!" : "GEÇ!");
+  } else if (m.type === "two_num") {
+    const a = parseFloat(document.getElementById("s1").value) || 0;
+    const b = parseFloat(document.getElementById("s2").value) || 0;
+    if (m.op === "add") out.textContent = a + b;
+    else if (m.op === "sub") out.textContent = a - b;
+    else if (m.op === "mul") out.textContent = a * b;
+    else if (m.op === "div") { if (b === 0) showMsg("0'a bölünemez!"); else out.textContent = (a / b).toFixed(2); }
+    else if (m.op === "cmp") out.textContent = a > b ? `${a} büyüktür` : (b > a ? `${b} büyüktür` : "Eşittirler");
+    else if (m.op === "avg") out.textContent = "Ortalama: " + ((a*0.4)+(b*0.6)).toFixed(2);
+    else if (m.op === "disc") out.textContent = "İndirimli: " + (a - (a*b/100)).toFixed(2) + " TL";
+  } else if (m.type === "calc") {
+    const a = parseFloat(document.getElementById("s1").value) || 0;
+    const b = parseFloat(document.getElementById("s2").value) || 0;
+    const op = document.getElementById("sOp").value;
+    out.textContent = op==="+"?a+b : op==="-"?a-b : op==="*"?a*b : (b===0?"0'a bölünemez!":(a/b).toFixed(2));
+  } else if (m.type === "one_num") {
+    const n = parseFloat(document.getElementById("s1").value) || 0;
+    if (m.op==="evenodd") out.textContent = n%2===0?"Çift Sayı":"Tek Sayı";
+    else if (m.op==="sign") out.textContent = n>0?"Pozitif":(n<0?"Negatif":"Sıfır");
+    else if (m.op==="fact") { let f=1; for(let i=1;i<=n;i++) f*=i; out.textContent=f; }
+    else if (m.op==="prime") { let a=n>=2; for(let i=2;i<n;i++) if(n%i===0) a=false; out.textContent=a?"Asal Sayıdır":"Asal Değildir"; }
+    else if (m.op==="pass") out.textContent = n>=50?"GEÇTİ":"KALDI";
+    else if (m.op==="kdv") out.textContent = (n*1.2).toFixed(2)+" ₺";
+    else if (m.op==="age") out.textContent = "Yaşınız: "+(new Date().getFullYear()-n);
+    else if (m.op==="sumN") { let t=0; for(let i=1;i<=n;i++) t+=i; out.textContent="Toplam: "+t; }
+  } else if (m.type === "login") {
+    const k = document.getElementById("s1").value, s = document.getElementById("s2").value;
+    if (k==="admin" && s==="1234") { showMsg("Giriş Başarılı!"); out.textContent="Hoş geldin admin!"; }
+    else { showMsg("Hatalı Giriş!"); out.textContent="Erişim Reddedildi!"; }
+  } else if (m.type === "pwd_len") {
+    out.textContent = document.getElementById("s1").value.length >= 6 ? "Şifre Geçerli" : "En az 6 karakter olmalı!";
+  } else if (m.type === "combo") {
+    out.textContent = "Seçilen Şehir: " + document.getElementById("s1").value;
+  } else if (m.type === "checkbox") {
+    let t = 100; if (document.getElementById("sChk").checked) t += 25;
+    out.textContent = "Toplam: " + t + " TL";
+  } else if (m.type === "radio") {
+    out.textContent = document.getElementById("sR1").checked ? "Ödeme: Nakit" : "Ödeme: Kredi Kartı";
+  } else if (m.type === "multable") {
+    const s = parseInt(document.getElementById("s1").value, 10) || 1;
+    const lst = document.getElementById("sList"); lst.innerHTML = "";
+    for (let i=1;i<=10;i++) { const o=document.createElement("option"); o.textContent=`${s} x ${i} = ${s*i}`; lst.appendChild(o); }
+  } else if (m.type === "three_num") {
+    const a=parseInt(document.getElementById("s1").value,10)||0, b=parseInt(document.getElementById("s2").value,10)||0, c=parseInt(document.getElementById("s3").value,10)||0;
+    let mx=a; if(b>mx) mx=b; if(c>mx) mx=c; out.textContent="En Büyük: "+mx;
+  } else if (m.type === "student") {
+    const o=document.createElement("option");
+    o.textContent=`${document.getElementById("s1").value} - ${document.getElementById("s2").value} (${document.getElementById("s3").value})`;
+    document.getElementById("sList").appendChild(o);
+  }
+}
+
+function playRps(secim) {
+  const n = {1:"🪨 Taş", 2:"📄 Kağıt", 3:"✂️ Makas"};
+  const pc = Math.floor(Math.random()*3)+1;
+  let r = secim===pc ? "Berabere!" : ((secim===1&&pc===3)||(secim===2&&pc===1)||(secim===3&&pc===2) ? "🎉 Kazandın!" : "🤖 Bilgisayar Kazandı!");
+  document.getElementById("sOut").textContent = `Sen: ${n[secim]} | PC: ${n[pc]}\nSonuç: ${r}`;
+}
+function lAdd() { const v=document.getElementById("s1").value.trim(); if(!v)return; const o=document.createElement("option"); o.textContent=v; document.getElementById("sList").appendChild(o); }
+function lRem() { const l=document.getElementById("sList"); if(l.selectedIndex>=0) l.remove(l.selectedIndex); }
+
+function renderExam() {
+  const ev = document.getElementById("examView");
+  ev.innerHTML = `<h1 style="margin-top:0;">🎓 20 Soruluk Büyük Sınav Kampı</h1>
+    <p style="color:#94a3b8;">40 sayfalık PDF'teki tüm kritik soruları tek tek çöz! Doğru cevap +15 XP kazandırır ve çözüm açıklamasını gösterir.</p>`;
+  EXAM_QS.forEach((item, qi) => {
+    const card = document.createElement("div");
+    card.className = "exam-q";
+    let optsHtml = item.opts.map((op, oi) => `<button class="quiz-opt" onclick="ansExam(${qi}, ${oi}, this)">${esc(op)}</button>`).join("");
+    card.innerHTML = `<h4>${esc(item.q)}</h4>${optsHtml}<div class="exam-exp" id="exp_${qi}">💡 ${esc(item.exp)}</div>`;
+    ev.appendChild(card);
+  });
+}
+
+function ansExam(qi, oi, btn) {
+  const card = btn.parentElement;
+  card.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
+  if (oi === EXAM_QS[qi].ans) {
+    btn.classList.add("correct"); state.xp += 15; save(); updateHud();
+  } else {
+    btn.classList.add("wrong");
+    card.querySelectorAll(".quiz-opt")[EXAM_QS[qi].ans].classList.add("correct");
+  }
+  document.getElementById("exp_" + qi).classList.add("show");
+}
+
+function resetAll() {
+  if (!confirm("Tüm XP ve tamamlanan modüller sıfırlansın mı?")) return;
+  state = { xp: 0, streak: 0, done: [], currentId: "m0", mode: "learn" };
+  stepIdx = 0; unlocked = false; save(); updateHud(); renderNav(); renderStage();
+}
+function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+updateHud(); renderNav(); renderStage();
+</script>
+</body>
+</html>
